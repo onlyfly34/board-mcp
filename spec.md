@@ -302,18 +302,18 @@ checks, in order:
 | `send_key` | `key`, `count` (1, ≤50), `interval_ms` (100, ≤2000) | keys: `enter`, `esc`, `tab`, `backspace` (DEL), `space`, `up`, `down`, `left`, `right`, `ctrl-a`…`ctrl-z`, or one character, sent as given (`bad_key` otherwise); returns output after 300 ms quiet (max 5 s) |
 | `uboot` | `command` (≤512), `timeout_s` (15, ≤50) | requires a U-Boot prompt as the idle tail, or phase `uboot` with `atPrompt` (else `wrong_stage`); writes `command\r`; waits for the prompt after the echo; returns the output lines between, and `error true/false` |
 | `run` | `command` (≤1024), `timeout_s` (30, ≤50) | requires phase `shell` or a shell prompt as the idle tail (else `wrong_stage`); sends `command; echo "__BMCP_<id>_$?__"`; returns `exit N` and the output after the echo, or `timeout` with the lines so far. The echo may wrap at the board's terminal width, so it runs up to the first line ending in `$?__"` |
-| `catch_uboot` | `timeout_s` (45, ≤50), `interval_ms` (100, 20–1000), `key` (`ctrl-c`) | waits until U-Boot can take keys: a countdown or bootmenu line (`Hit any key to stop autoboot`, `Press … to stop/abort`, `autoboot in N`, `U-Boot Boot Menu`, `Press UP/DOWN to move`), or no output at all for 1 s (already in U-Boot), or 3 s after a `U-Boot YYYY.MM` banner. Keys sent earlier would pile up in the UART receive buffer and each be answered at the prompt. Then it presses the key, waits up to max(interval, 600 ms) for the prompt, and repeats, until a U-Boot prompt (the board's `prompt`) appears after the start line, as the idle tail or as a committed line starting with the prompt (e.g. `MT7987> <INTERRUPT>`). It then stops pressing and waits 300 ms quiet (max 3 s). Returns the elapsed time and prompt line, or `{status: "timeout", head}` |
+| `catch_uboot` | `timeout_s` (45, ≤50), `interval_ms` (100, 20–1000), `key` (`ctrl-c`) | waits until U-Boot can take keys: a countdown or bootmenu line (`Hit any key to stop autoboot`, `Press … to stop/abort`, `autoboot in N`, `U-Boot Boot Menu`, `Press UP/DOWN to move`), or 3 s after a `U-Boot YYYY.MM` banner. Keys sent earlier would pile up in the UART receive buffer and each be answered at the prompt. A board that sends nothing for 1 s (maybe already in U-Boot, maybe off or still in the BootROM) gets one probe key; pressing continues only once U-Boot shows itself. Then it presses the key, waits up to max(interval, 600 ms) for the prompt, and repeats, until a U-Boot prompt (the board's `prompt`) appears after the start line, as the idle tail or as a committed line starting with the prompt (e.g. `MT7987> <INTERRUPT>`). It then stops pressing and waits 300 ms quiet (max 3 s). Returns the elapsed time and prompt line, or `{status: "timeout", head}` |
 | `reboot` | `mode` (`soft`) | `reset` in `uboot`, `reboot` in `shell` (else `wrong_stage`); sets marker `reboot` to the current head and returns it |
 
 #### Power tool (scope `power`)
 
 | Tool | Parameters (default) | Behaviour |
 |---|---|---|
-| `power` | `op` (`status` / `on` / `off` / `cycle`), `token` (required except for `status`), `off_s` (3, 1–30) | errors `board_offline`, `no_power` (no `PowerLink`), lease errors, then `BridgeError` codes; `on` and `cycle` set marker `power-on` (for a cycle, at the line where power returns); returns `{board_id, op, outlet, state, marker?, line?}` |
+| `power` | `op` (`status` / `on` / `off` / `cycle`), `token` (required except for `status`), `off_s` (3, 1–30) | errors `board_offline`, `no_power` (no `PowerLink`), lease errors, then `BridgeError` codes; `on` and `cycle` set marker `power-on` at the log head when the "on" command goes to the switch (`PowerLink.set` calls `onPowerOn`; a link that doesn't falls back to the line where the switch confirmed "on"); returns `{board_id, op, outlet, state, marker?, line?}` |
 
 Details:
-- `uboot` treats `Unknown command|ERROR|Error|error:|\bfail(?:ed|ure)?\b|Wrong|Bad `
-  (case-insensitive) as an error.
+- `uboot` treats `Unknown command|ERROR|Error|error:|\b[Ff]ail(?:ed|ure)?\b|Wrong|Bad |bad CRC`
+  (case-sensitive, so `bad PEBs: 0` from `ubi info` is not an error) as an error.
 - Every write, lease and power on/off/cycle call is reported to `audit` with a summary (the text,
   key, command or TTL, truncated).
 

@@ -19,7 +19,9 @@ import type { BoardEntry } from "./tools.ts";
 const AUTOBOOT = /Hit any key to stop autoboot|Press .* to (?:stop|abort)|autoboot in \d|U-Boot Boot Menu|Press UP\/DOWN to move/i;
 const UBOOT_BANNER = /^U-Boot \d{4}\.\d{2}/;
 const SHELL_PROMPT = /^\S+@\S+:[^#$]*[#$]\s*$|^[^\s#$]*[#$]\s*$/;
-const UBOOT_ERROR = /Unknown command|ERROR|Error|error:|\bfail(?:ed|ure)?\b|Wrong|Bad /i;
+// Error words in U-Boot output. Case-sensitive on purpose: "bad PEBs: 0"
+// (ubi info) is ordinary text; "Bad Magic Number", "ERROR", "failed" are not.
+const UBOOT_ERROR = /Unknown command|ERROR|Error|error:|\b[Ff]ail(?:ed|ure)?\b|Wrong|Bad |bad CRC/;
 
 const KEYS: Record<string, string> = {
   "enter": "\r", "esc": "\x1b", "tab": "\t", "backspace": "\x7f", "space": " ",
@@ -109,9 +111,13 @@ export function registerPowerTools(server: McpServer, ctx: WriteContext): void {
       }
       const marker = op === "on" || op === "cycle" ? e.board.log.mark("power-on") : null;
       audit("power", e, op + (op === "cycle" ? ` off ${off_s ?? 3}s` : ""));
-      const st = await bridged(() => e.board.power!.set(op, { offMs: (off_s ?? 3) * 1000 }));
-      // The boot starts at power-on, after the off period of a cycle.
-      if (marker !== null) e.board.log.mark("power-on", op === "cycle" ? e.board.log.head : marker);
+      // The boot starts the moment power returns. A PowerLink that reports it
+      // (onPowerOn) gets the exact line; otherwise fall back to the line where
+      // the switch confirmed "on", which can be after the first boot output.
+      let markedAtOn = false;
+      const onPowerOn = () => { markedAtOn = true; e.board.log.mark("power-on", e.board.log.head); };
+      const st = await bridged(() => e.board.power!.set(op, { offMs: (off_s ?? 3) * 1000, onPowerOn }));
+      if (marker !== null && !markedAtOn) e.board.log.mark("power-on", op === "cycle" ? e.board.log.head : marker);
       return { content: [{ type: "text", text: JSON.stringify({ board_id: e.id, op, ...st, ...(marker !== null ? { marker: "power-on", line: e.board.log.resolve("power-on") } : {}) }) }] };
     } catch (err) { return ctx.fail(err); }
   });
@@ -300,16 +306,26 @@ export function registerWriteTools(server: McpServer, ctx: WriteContext): void {
       };
       let bannerAt = 0;
       let armed = false;
+      // A board that says nothing may be sitting in U-Boot, or may be off or
+      // still in the BootROM. Probe it with ONE key; keep pressing only once
+      // the board shows U-Boot (countdown, bootmenu, banner), so keys don't
+      // pile up in the UART receive buffer while it powers up.
+      let probed = false;
       while (Date.now() - t0 < (timeout_s ?? 45) * 1000) {
         if (!armed) {
           const fresh = e.board.log.read(start, e.board.log.head);
           const tail = e.board.log.partial();
           if (!bannerAt && fresh.some((l) => UBOOT_BANNER.test(l.text))) bannerAt = Date.now();
           armed = fresh.some((l) => AUTOBOOT.test(l.text)) || (!!tail && AUTOBOOT.test(tail.text))
-            // already sitting in U-Boot: nothing at all arrived for 1 s
-            || (e.board.log.head === start && !tail && Date.now() - t0 > 1000)
             // banner seen but no countdown text (bootdelay without a message)
             || (!!bannerAt && Date.now() - bannerAt > 3000);
+          if (!armed && !probed && e.board.log.head === start && !tail && Date.now() - t0 > 1000) {
+            probed = true;
+            await write(e, bytes);
+            const pressedAt = Date.now();
+            while (Date.now() - pressedAt < 600 && !atPrompt()) await sleep(50);
+            continue;
+          }
         }
         if (atPrompt()) {
           // Stop pressing and let the last answer arrive.

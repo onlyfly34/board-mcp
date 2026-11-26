@@ -20,7 +20,8 @@ export function pe4102Power(pdu: Pe4102, outlet: string, sleep = (ms: number) =>
     if (!o) throw new BridgeError("no_outlet", `${outlet} is not on ${pdu.host}`);
     return { outlet, state: STATES[o.status] ?? ("unknown" as PowerState) };
   };
-  const sw = async (on: boolean) => {
+  const sw = async (on: boolean, onPowerOn?: () => void) => {
+    if (on) onPowerOn?.();
     await pdu.setOutlet(outlet, on);
     await pdu.waitSteady(outlet, undefined, 20_000, sleep);
   };
@@ -30,12 +31,12 @@ export function pe4102Power(pdu: Pe4102, outlet: string, sleep = (ms: number) =>
       if (busy) throw new BridgeError("busy", `${outlet} is already switching`);
       busy = true;
       try {
-        if (op === "on") await sw(true);
+        if (op === "on") await sw(true, opts.onPowerOn);
         else if (op === "off") await sw(false);
         else {
           await sw(false);
           await sleep(Math.max(1000, Math.min(opts.offMs ?? 3000, 30_000)));
-          await sw(true);
+          await sw(true, opts.onPowerOn);
         }
       } finally { busy = false; }
       return now();

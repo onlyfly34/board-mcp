@@ -342,3 +342,83 @@ test("per-board prompt, pace and line ending; single keys keep their case", asyn
     assert.deepEqual(writes.slice(-4).map((w) => w.s), ["a\n", "b", "c\r\n", "A"]);
   } finally { await client.close(); }
 });
+
+test("power-on marker lands where power returned, before the first boot line", async () => {
+  const qb = new Board("qb", { partialIdleMs: 20 });
+  qb.bridge = { status: () => "online", write: async () => {} };
+  qb.power = {
+    status: async () => ({ outlet: "outlet1", state: "on" }),
+    set: async (_op, opts) => {
+      qb.rx(new TextEncoder().encode("old line before power-on\r\n"));
+      opts?.onPowerOn?.();
+      // The board boots while the switch is still confirming "on".
+      qb.rx(new TextEncoder().encode("F0: 102B 0000\r\nNOTICE:  BL2: v2.14.0\r\n"));
+      await new Promise((r) => setTimeout(r, 20));
+      return { outlet: "outlet1", state: "on" };
+    },
+  };
+  entries.push({ id: "alice/qb", owner: "alice", name: "qb", board: qb });
+  const lease = qb.lease.acquire("alice", 60);
+  assert.ok("token" in lease);
+  const client = new Client({ name: "w", version: "0" });
+  await client.connect(new StreamableHTTPClientTransport(new URL(base + "/mcp/b/alice/qb"), { requestInit: { headers: { "x-scopes": "read,power" } } }));
+  try {
+    const r = JSON.parse(((await client.callTool({ name: "power", arguments: { op: "cycle", token: lease.token, off_s: 1 } })).content as { text: string }[])[0].text);
+    assert.equal(r.marker, "power-on");
+    assert.match(qb.log.read(qb.log.resolve("power-on"), qb.log.head)[0].text, /^F0:/);
+  } finally { await client.close(); }
+});
+
+test("catch_uboot sends one probe to a silent board, then waits for U-Boot before pressing again", async () => {
+  const sb = new Board("sb", { partialIdleMs: 20 });
+  const sent: number[] = [];
+  sb.bridge = {
+    status: () => "online",
+    write: async (bytes) => {
+      sent.push(Date.now());
+      // Only a running U-Boot answers; while "off", keys vanish.
+      if (bytes[0] === 3 && bootedAt && Date.now() > bootedAt) setTimeout(() => sb.rx(new TextEncoder().encode("\r\nMT7988> ")), 5);
+    },
+  };
+  let bootedAt = 0;
+  entries.push({ id: "alice/sb", owner: "alice", name: "sb", board: sb });
+  const lease = sb.lease.acquire("alice", 60);
+  assert.ok("token" in lease);
+  const client = new Client({ name: "w", version: "0" });
+  await client.connect(new StreamableHTTPClientTransport(new URL(base + "/mcp/b/alice/sb"), { requestInit: { headers: { "x-scopes": "read,write" } } }));
+  const p = client.callTool({ name: "catch_uboot", arguments: { token: lease.token, timeout_s: 10 } });
+  // Board is off for 3 s: exactly one probe key may go out.
+  await new Promise((r) => setTimeout(r, 3000));
+  assert.equal(sent.length, 1, `sent ${sent.length} while off`);
+  bootedAt = Date.now();
+  sb.rx(new TextEncoder().encode("U-Boot 2026.01\r\n  *** U-Boot Boot Menu ***\r\n  Press UP/DOWN to move, ENTER to select, ESC to quit\r\n"));
+  const r = await p;
+  await client.close();
+  assert.match((r.content as { text: string }[])[0].text, /at U-Boot prompt/);
+  assert.ok(sent.length <= 3, `sent ${sent.length}`);
+});
+
+test("uboot: ubi info's 'bad PEBs: 0' is not an error, 'Bad Magic Number' is", async () => {
+  const ub = new Board("ub", { partialIdleMs: 20 });
+  ub.bridge = {
+    status: () => "online",
+    write: async (bytes) => {
+      const s = new TextDecoder().decode(bytes);
+      const reply = s === "ubi info\r" ? "ubi info\r\nUBI: number of bad PEBs:         0\r\nMT7988> "
+        : s === "bootm\r" ? "bootm\r\nBad Magic Number\r\nMT7988> " : "";
+      if (reply) setTimeout(() => ub.rx(new TextEncoder().encode(reply)), 5);
+    },
+  };
+  ub.rx(new TextEncoder().encode("\r\nMT7988> "));
+  await new Promise((r) => setTimeout(r, 40));
+  entries.push({ id: "alice/ub", owner: "alice", name: "ub", board: ub });
+  const lease = ub.lease.acquire("alice", 60);
+  assert.ok("token" in lease);
+  const client = new Client({ name: "w", version: "0" });
+  await client.connect(new StreamableHTTPClientTransport(new URL(base + "/mcp/b/alice/ub"), { requestInit: { headers: { "x-scopes": "read,write" } } }));
+  const call = async (command: string) => ((await client.callTool({ name: "uboot", arguments: { token: lease.token, command } })).content as { text: string }[])[0].text;
+  try {
+    assert.match(await call("ubi info"), /error false/);
+    assert.match(await call("bootm"), /error true/);
+  } finally { await client.close(); }
+});

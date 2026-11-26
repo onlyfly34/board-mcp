@@ -56,12 +56,15 @@ test("expired token is renewed once; bad password is an auth error", async () =>
 });
 
 test("PowerLink cycle ends on, status, unknown outlet", async () => {
+  let onAt = -1;
   const f = fakePdu();
   const pdu = new Pe4102({ host: "pdu", user: "administrator", password: "secret", request: f.request });
   const p = pe4102Power(pdu, "outlet1", nosleep);
   assert.deepEqual(await p.status(), { outlet: "outlet1", state: "on" });
-  assert.deepEqual(await p.set("cycle", { offMs: 1000 }), { outlet: "outlet1", state: "on" });
+  assert.deepEqual(await p.set("cycle", { offMs: 1000, onPowerOn: () => { onAt = f.log.length; } }), { outlet: "outlet1", state: "on" });
   assert.ok(f.log.filter((l) => l === "PATCH /energy/outlets").length === 2);
+  // onPowerOn fires once, just before the second PATCH (the "on").
+  assert.equal(f.log.slice(onAt).filter((l) => l === "PATCH /energy/outlets").length, 1);
   await assert.rejects(pe4102Power(pdu, "outlet9", nosleep).status(), (e: { code: string }) => e.code === "no_outlet");
 });
 

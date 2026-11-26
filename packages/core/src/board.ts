@@ -21,7 +21,9 @@ export type PowerState = "on" | "off" | "switching" | "tripped" | "unknown";
 export interface PowerLink {
   status(): Promise<{ outlet: string; state: PowerState }>;
   /// cycle = off, wait offMs, on. Resolves with the settled state.
-  set(op: "on" | "off" | "cycle", opts?: { offMs?: number }): Promise<{ outlet: string; state: PowerState }>;
+  /// onPowerOn is called right before the "on" command goes to the switch,
+  /// so a caller can mark where the boot starts in the log.
+  set(op: "on" | "off" | "cycle", opts?: { offMs?: number; onPowerOn?: () => void }): Promise<{ outlet: string; state: PowerState }>;
 }
 
 /// What the terminal shows right now, as text. Supplied by the Hub (it needs
