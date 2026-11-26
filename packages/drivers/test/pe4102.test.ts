@@ -1,0 +1,71 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { Pe4102, pe4102Power, localIpHost, type HttpRequest } from "../src/index.ts";
+
+// A PE4102 in memory: token login, outlet list, PATCH with a Pending phase.
+export function fakePdu() {
+  const outlets = [{ id: "outlet1", name: "", status: 1 as 0 | 1 | 2 | 3 }, { id: "outlet2", name: "", status: 0 as 0 | 1 | 2 | 3 }];
+  const log: string[] = [];
+  let pendingTo: { o: (typeof outlets)[0]; v: 0 | 1; polls: number } | null = null;
+  let tokens = 0;
+  const request: HttpRequest = async ({ method, url, headers, body }) => {
+    const path = new URL(url).pathname.replace(/^\/(cors-)?api\/v4\.0/, "");
+    log.push(`${method} ${path}`);
+    const reply = (status: number, v: unknown = {}) => ({ status, json: async () => v });
+    if (path === "/system/info") return reply(200, { modelName: "PE4102G", deviceName: "PE4102AJ", status: "normal" });
+    if (path === "/auth/tokens") {
+      const auth = Buffer.from(JSON.parse(body!).authorization, "base64").toString();
+      return auth === "administrator:secret" ? reply(201, { credential: `T${++tokens}` }) : reply(401);
+    }
+    if (headers.Authorization !== `T${tokens}`) return reply(401);
+    if (pendingTo && --pendingTo.polls <= 0) { pendingTo.o.status = pendingTo.v; pendingTo = null; }
+    if (path === "/energy/outlets" && method === "GET") return reply(200, { outlets });
+    if (path === "/energy/outlets" && method === "PATCH") {
+      if (pendingTo) return reply(500);
+      const t = JSON.parse(body!).outlets[0];
+      const o = outlets.find((x) => x.id === t.id)!;
+      o.status = 2;
+      pendingTo = { o, v: [2, 4].includes(t.control.value) ? 1 : 0, polls: 2 };
+      return reply(200, { outlets });
+    }
+    return reply(404);
+  };
+  return { request, outlets, log, expireToken: () => { tokens++; } };
+}
+
+const nosleep = async () => {};
+
+test("login, list, switch through Pending", async () => {
+  const f = fakePdu();
+  const pdu = new Pe4102({ host: "pdu", user: "administrator", password: "secret", request: f.request });
+  assert.equal((await pdu.info()).deviceName, "PE4102AJ");
+  assert.equal((await pdu.outlets()).length, 2);
+  await pdu.setOutlet("outlet2", true);
+  const list = await pdu.waitSteady("outlet2", undefined, 5000, nosleep);
+  assert.equal(list.find((o) => o.id === "outlet2")!.status, 1);
+});
+
+test("expired token is renewed once; bad password is an auth error", async () => {
+  const f = fakePdu();
+  const pdu = new Pe4102({ host: "pdu", user: "administrator", password: "secret", request: f.request });
+  await pdu.outlets();
+  f.expireToken();
+  assert.equal((await pdu.outlets()).length, 2);
+  const bad = new Pe4102({ host: "pdu", user: "administrator", password: "nope", request: f.request });
+  await assert.rejects(bad.outlets(), /login rejected/);
+});
+
+test("PowerLink cycle ends on, status, unknown outlet", async () => {
+  const f = fakePdu();
+  const pdu = new Pe4102({ host: "pdu", user: "administrator", password: "secret", request: f.request });
+  const p = pe4102Power(pdu, "outlet1", nosleep);
+  assert.deepEqual(await p.status(), { outlet: "outlet1", state: "on" });
+  assert.deepEqual(await p.set("cycle", { offMs: 1000 }), { outlet: "outlet1", state: "on" });
+  assert.ok(f.log.filter((l) => l === "PATCH /energy/outlets").length === 2);
+  await assert.rejects(pe4102Power(pdu, "outlet9", nosleep).status(), (e: { code: string }) => e.code === "no_outlet");
+});
+
+test("localIpHost maps dotted IPs only", () => {
+  assert.equal(localIpHost("192.168.137.100"), "192-168-137-100.my.local-ip.co");
+  assert.equal(localIpHost("pdu.lab"), "pdu.lab");
+});

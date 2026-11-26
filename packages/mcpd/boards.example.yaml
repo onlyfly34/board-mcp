@@ -1,0 +1,32 @@
+# board-mcpd configuration. Copy to boards.yaml and edit.
+# Find serial port names with:  board-mcpd --list-ports
+
+# Optional: serve MCP over HTTP so several agents share this daemon.
+# Without it, run with --stdio and let one agent spawn the daemon.
+http:
+  host: 127.0.0.1        # loopback only; other hosts need token_file/token_env
+  port: 8765
+  # token_file: mcp-token.txt
+
+pdus:
+  bench:
+    driver: aten-pe4102
+    host: 192.168.137.100   # the PDU on this PC's LAN
+    user: administrator
+    password_env: PDU_PASSWORD   # or password_file: pdu-password.txt
+    tls:
+      insecure: true        # the PDU ships a self-signed certificate
+      # ca_file: pdu-ca.pem # or trust a specific certificate instead
+    # prefix: /api          # default /cors-api; both reach the same API
+
+boards:
+  mt7987:
+    port: COM4              # Linux: /dev/ttyUSB0
+    baud: 115200
+    mirror_port: 4455       # TeraTerm: TCP/IP, host 127.0.0.1, port 4455, service Other (raw)
+    # tx_char_delay_ms: 12  # per-character pacing for agent writes (unset = whole writes);
+                            # slow consoles drop characters of long lines without it
+    # prompt: "boot>"       # vendor U-Boot prompt, besides "=>" and "MT7988>"
+    power:
+      pdu: bench
+      outlet: outlet1

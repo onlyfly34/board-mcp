@@ -1,0 +1,84 @@
+F0: 102B 0000
+F3: 1001 0000
+V0: 0000 0000 [0001]
+00: 0000 0000
+BP: 0000 00C0 [0000]
+G0: 1190 0000
+T0: 0000 0000 [010F]
+Jump to BL
+
+NOTICE:  BL2: v2.15.0(release):1a2b3c4d5
+NOTICE:  BL2: Built : 10:00:00, Oct  1 2026
+NOTICE:  BL31: v2.15.0(release):1a2b3c4d5
+NOTICE:  BL31: Built : 10:00:05, Oct  1 2026
+
+U-Boot 2026.07 (Oct 01 2026 - 10:00:00 +0000)
+
+CPU:   Example ARM64 SoC
+Model: example-arm64-evb
+DRAM:  2 GiB
+Hit any key to stop autoboot:  0 
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd040]
+[    0.000000] Linux version 6.12.51 (builder@buildhost) (aarch64-linux-gnu-gcc 14.3.0) #1 SMP
+[    0.000000] Machine model: example-arm64-evb
+[    1.200000] Run /sbin/init as init process
+[    2.000000] init: Console is alive
+[   10.100000] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000008
+[   10.100100] Internal error: Oops: 0000000096000005 [#1] SMP
+[   10.100200] CPU: 1 PID: 300 Comm: cat Not tainted 6.12.51 #1
+[   10.100300] pc : demo_read+0x1c/0x60 [demo]
+[   10.100400] Call trace:
+[   10.100500]  demo_read+0x1c/0x60 [demo]
+[   10.100600]  vfs_read+0xa0/0x2c0
+[   10.100700]  ksys_read+0x6c/0x100
+[   10.100800] ---[ end trace 0000000000000000 ]---
+root@example:~# 
+reboot
+F0: 102B 0000
+F3: 1001 0000
+V0: 0000 0000 [0001]
+00: 0000 0000
+BP: 0000 00C0 [0000]
+G0: 1190 0000
+T0: 0000 0000 [010F]
+Jump to BL
+
+NOTICE:  BL2: v2.15.0(release):1a2b3c4d5
+NOTICE:  BL2: Built : 10:00:00, Oct  1 2026
+NOTICE:  BL31: v2.15.0(release):1a2b3c4d5
+NOTICE:  BL31: Built : 10:00:05, Oct  1 2026
+
+U-Boot 2026.07 (Oct 01 2026 - 10:00:00 +0000)
+
+CPU:   Example ARM64 SoC
+Model: example-arm64-evb
+DRAM:  2 GiB
+Hit any key to stop autoboot:  0 
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd040]
+[    0.000000] Linux version 6.12.52 (builder@buildhost) (aarch64-linux-gnu-gcc 14.3.0) #1 SMP
+[    0.000000] Machine model: example-arm64-evb
+[    1.200000] Run /sbin/init as init process
+[    2.000000] init: Console is alive
+[   10.100000] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000008
+[   10.100100] Internal error: Oops: 0000000096000005 [#1] SMP
+[   10.100200] CPU: 1 PID: 300 Comm: cat Not tainted 6.12.52 #1
+[   10.100300] pc : demo_read+0x1c/0x60 [demo]
+[   10.100400] Call trace:
+[   10.100500]  demo_read+0x1c/0x60 [demo]
+[   10.100600]  vfs_read+0xa0/0x2c0
+[   10.100700]  ksys_read+0x6c/0x100
+[   10.100800] ---[ end trace 0000000000000000 ]---
+[   11.100000] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000008
+[   11.100100] Internal error: Oops: 0000000096000005 [#2] SMP
+[   11.100200] CPU: 1 PID: 301 Comm: dd Not tainted 6.12.52 #1
+[   11.100300] pc : demo_read+0x1c/0x60 [demo]
+[   11.100400] Call trace:
+[   11.100500]  demo_read+0x1c/0x60 [demo]
+[   11.100600]  vfs_read+0xa0/0x2c0
+[   11.100700]  ksys_read+0x6c/0x100
+[   11.100800] ---[ end trace 0000000000000000 ]---
+root@example:~# 

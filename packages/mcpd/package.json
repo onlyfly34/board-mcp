@@ -1,0 +1,19 @@
+{
+  "name": "@board-mcp/mcpd",
+  "version": "0.6.0",
+  "type": "module",
+  "description": "board-mcpd: local board-mcp daemon (serial ports, power switches, MCP over stdio or HTTP) for Windows and Linux",
+  "bin": { "board-mcpd": "dist/main.js" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist", "boards.example.yaml"],
+  "dependencies": {
+    "@board-mcp/core": "^0.6.0",
+    "@board-mcp/drivers": "^0.6.0",
+    "@board-mcp/server": "^0.6.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "serialport": "^13.0.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": { "@serialport/binding-mock": "^10.2.2" },
+  "engines": { "node": ">=20" }
+}

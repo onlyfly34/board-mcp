@@ -1,0 +1,2257 @@
+
+
+
+BusyBox v1.37.0 (2026-07-11 21:48:49 UTC) built-in shell (ash)
+
+  _______                     ________        __
+ |       |.-----.-----.-----.|  |  |  |.----.|  |_
+ |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+ |_______||   __|_____|__|__||________||__|  |____|
+          |__| W I R E L E S S   F R E E D O M
+ -----------------------------------------------------
+ OpenWrt 25.12-SNAPSHOT, r0-7c3e2b1 Dave's Guitar
+ -----------------------------------------------------
+
+ === WARNING! =====================================
+ There is no root password defined on this device!
+ Use the "passwd" command to set up a new password
+ in order to prevent unauthorized SSH logins.
+ --------------------------------------------------
+
+
+ OpenWrt recently switched to the "apk" package manager!
+
+ OPKG Command           APK Equivalent      Description
+ ------------------------------------------------------------------
+ opkg install <pkg>     apk add <pkg>       Install a package
+ opkg remove <pkg>      apk del <pkg>       Remove a package
+ opkg upgrade           apk upgrade         Upgrade all packages
+ opkg files <pkg>       apk info -L <pkg>   List package contents
+ opkg list-installed    apk info            List installed packages
+ opkg update            apk update          Update package lists
+ opkg search <pkg>      apk search <pkg>    Search for packages
+ ------------------------------------------------------------------
+
+For more information visit:
+https://openwrt.org/docs/guide-user/additional-software/opkg-to-apk-cheatsheet
+
+root@OpenWrt:~# 
+root@OpenWrt:~# 
+root@OpenWrt:~# 
+root@OpenWrt:~# 
+root@OpenWrt:~# sdfsdfsdfsdfsdf[J[J[J[J[J[J[J[J[J[J[J[J[J[J[Jls -al
+drwxr-x---    1 root     root          3488 Aug 25 23:08 [1;34m.[m
+drwxr-xr-x    1 root     root          3488 Jul 12 05:48 [1;34m..[m
+drwxrwxr-x    3 root     root            31 Jul 12 05:48 [1;34m.config[m
+root@OpenWrt:~# reboot
+root@OpenWrt:~# [  183.743188] reboot: Restarting system
+PA
+F0: 102B 0000
+FA: 1042 0000
+FA: 1042 0000 [0200]
+F9: 1041 0000
+F3: 0000 0000 [0200]
+V0: 0000 0000 [0001]
+00: 0000 0000
+BP: 0600 0041 [0000]
+G0: 1190 0000
+EC: 0000 0000 [2000]
+MK: 0000 0000 [0000]
+T0: 0000 00F8 [0101]
+Jump to BL
+
+NOTICE:  BL2: v2.15.0(release):3f2a91c07
+NOTICE:  BL2: Built : 16:52:14, Jul  7 2026
+NOTICE:  WDT: [40000000] Software reset (reboot)
+NOTICE:  CPU: MT7988
+NOTICE:  EMI: DDR4 4BG mode
+NOTICE:  EMI: Using DDR comb settings
+NOTICE:  User's DDR ODT Settings:
+NOTICE:  DDR3 RTT_NOM Refer FW: YES, RTT_RW Refer FW: YES
+NOTICE:  EMI: complex R/W mem test passed
+NOTICE:  DRAM: 8192MB
+NOTICE:  LVTS: Enable thermal HW reset
+NOTICE:  GPTDBG: read lba=0 size=512 bytes_read=512
+NOTICE:  GPTDBG: MBR entry@446 type=0xee  bootsig@510=55 aa (want ee / 55 aa)
+NOTICE:  GPTDBG: 0000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+NOTICE:  GPTDBG: 0010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+NOTICE:  GPTDBG: MBR ok, type=0xee first_lba=1 sectors=0xe8ffff
+NOTICE:  GPTDBG: GPT hdr ok @off=512 crc=0x5ca9fa31 list_num=128 part_size=128 part_lba=2 part_crc=0x523127f8
+NOTICE:  GPTDBG: GPT array CRC ok 0x523127f8, 4 valid entries
+NOTICE:  Located partition 'fip' at 0x900000, size 0x200000
+NOTICE:  BL2: Booting BL31
+NOTICE:  BL31: v2.15.0(release):3f2a91c07-dirty
+NOTICE:  BL31: Built : 17:11:36, Jul  7 2026
+
+
+U-Boot 2026.07-g5d1e8a04b2c6 (Jul 21 2026 - 09:15:02 +0800)
+
+CPU:   MediaTek MT7988
+Model: mt7988-rfb
+       (mediatek,mt7988-emmc-rfb)
+DRAM:  8 GiB
+Core:  55 devices, 16 uclasses, devicetree: separate
+MMC:   mmc@11230000: 0
+Loading Environment from MMC...Reading from redundant MMC(0)... Loading Environment from MMC... OK
+In:    serial@11000000
+Out:   serial@11000000
+Err:   serial@11000000
+Net:   MediaTek MT7988 built-in switch
+eth0: ethernet@15110100Firmware loaded, date 2024/10/30, ver 10.0.0
+, eth1: ethernet@15110200ethernet@15110300 loading firmware version 'v5.6.9 Mediatek Mediatek 23B 100522 05:37:14'
+ethernet@15110300 crc mismatch: calculated 0x8830 phy 0x0000
+, eth2: ethernet@15110300
+[?25l[2J[1;1H[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H[7m1. Startup system (Default)[0m[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[17;3HHit any key to stop autoboot: 4 [17;1H[2K[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H[7m2. Upgrade firmware[0m[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H2. Upgrade firmware[6;7H[7m3. Upgrade ATF BL2[0m[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[?25h[2J[1;1HMT7988> mmc info
+Device: mmc@11230000
+Manufacturer ID: 15
+OEM: 0
+Name: 8GTF4R
+Bus Speed: 52000000
+Mode: MMC High Speed (52MHz)
+Rd Block Len: 512
+MMC version 5.1
+High Capacity: Yes
+Capacity: 7.3 GiB
+Bus Width: 8-bit
+Erase Group Size: 512 KiB
+HC WP Group Size: 8 MiB
+User Capacity: 7.3 GiB WRREL
+Boot Capacity: 4 MiB ENH
+RPMB Capacity: 512 KiB ENH
+Boot area 0 is not write protected
+Boot area 1 is not write protected
+MT7988> mmc part
+
+Partition Map for mmc device 0  --   Partition Type: EFI
+
+Part	Start LBA	End LBA		Name
+	Attributes
+	Type GUID
+	Partition GUID
+  1	0x00002000	0x000027ff	"u-boot-env"
+	attrs:	0x0000000000000000
+	type:	3de21764-95bd-54bd-a5c3-4abe786f38a8
+		(u-boot-env)
+	guid:	1d93e0cd-e9af-5ccd-9990-22e72a784942
+  2	0x00002800	0x000047ff	"factory"
+	attrs:	0x0000000000000000
+	type:	0fc63daf-8483-4772-8e79-3d69d8477de4
+		(linux)
+	guid:	eb2757ab-10cc-55a7-8575-cdda3abab9bf
+  3	0x00004800	0x000057ff	"fip"
+	attrs:	0x0000000000000000
+	type:	0fc63daf-8483-4772-8e79-3d69d8477de4
+		(linux)
+	guid:	f97c6291-e152-55d4-bdb3-fdcdca96812b
+  4	0x00005800	0x00da77ff	"production"
+	attrs:	0x0000000000000000
+	type:	0fc63daf-8483-4772-8e79-3d69d8477de4
+		(linux)
+	guid:	b773ca4b-5b60-5723-8ee6-0546222813e5
+MT7988> bootmenu
+[?25l[2J[1;1H[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H[7m1. Startup system (Default)[0m[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[17;3HHit any key to stop autoboot: 2 [17;1H[2K[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H[7m2. Upgrade firmware[0m[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[?25h[2J[1;1H
+[0;33m*** Upgrading Firmware ***[0m
+
+[4;36mRun image after upgrading? (Y/n):[0m Y
+
+[0;33mAvailable load methods:[0m
+    0 - TFTP client (Default)
+    1 - Xmodem
+    2 - Ymodem
+    3 - Kermit
+    4 - S-Record
+    5 - RAM
+
+[0;33mSelect (enter for default):[0m 0
+
+[4;36mInput U-Boot's IP address:[0m 192.168.137.2
+[4;36mInput TFTP server's IP address:[0m 192.168.137.1
+[93;41m*** Operation Aborted! ***[0m
+MT7988> bootmenu
+[?25l[2J[1;1H[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H[7m1. Startup system (Default)[0m[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[17;3HHit any key to stop autoboot: 2 [17;1H[2K[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H[7m2. Upgrade firmware[0m[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[?25h[2J[1;1H
+[0;33m*** Upgrading Firmware ***[0m
+
+[4;36mRun image after upgrading? (Y/n):[0m Y
+
+[0;33mAvailable load methods:[0m
+    0 - TFTP client (Default)
+    1 - Xmodem
+    2 - Ymodem
+    3 - Kermit
+    4 - S-Record
+    5 - RAM
+
+[0;33mSelect (enter for default):[0m 0
+
+[4;36mInput U-Boot's IP address:[0m 192.168.137.2    .1
+[4;36mInput TFTP server's IP address:[0m 192.168.137.1    .55
+[4;36mInput IP netmask:[0m 255.255.255.0
+[4;36mInput file name:[0m openwrt-mediatek-filogic-mediatek_mt7988a-rfb-squashfs-sysupgrade.itb                                                                     123
+
+Using ethernet@15110100 device
+TFTP from server 192.168.1.55; our IP address is 192.168.1.1
+Filename '123'.
+Load address: 0x50000000
+Loading: *
+TFTP error: 'File not found' (1)
+Not retrying...
+
+[93;41m*** TFTP client failure ***[0m
+[93;41m*** Operation Aborted! ***[0m
+MT7988> bootmenu
+[?25l[2J[1;1H[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H[7m1. Startup system (Default)[0m[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[17;3HHit any key to stop autoboot: 2 [17;1H[2K[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H[7m2. Upgrade firmware[0m[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[?25h[2J[1;1H
+[0;33m*** Upgrading Firmware ***[0m
+
+[4;36mRun image after upgrading? (Y/n):[0m Y
+
+[0;33mAvailable load methods:[0m
+    0 - TFTP client (Default)
+    1 - Xmodem
+    2 - Ymodem
+    3 - Kermit
+    4 - S-Record
+    5 - RAM
+
+[0;33mSelect (enter for default):[0m 0
+
+[4;36mInput U-Boot's IP address:[0m 192.168.1.1
+[4;36mInput TFTP server's IP address:[0m 192.168.1.55
+[4;36mInput IP netmask:[0m 255.255.255.0
+[4;36mInput file name:[0m 123openwrt-mediatek-filogic-bananapi_bpi-r4-pro-squashfs-sysupgrade.itb                                                                       openwrt-mediatek-filogic-bananapi_bpi-r4-pro-squashfs-sysupgrade.itb
+
+Using ethernet@15110100 device
+TFTP from server 192.168.1.55; our IP address is 192.168.1.1
+Filename 'openwrt-mediatek-filogic-bananapi_bpi-r4-pro-squashfs-sysupgrade.itb'.
+Load address: 0x50000000
+Loading: *#################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 ########################################
+	 7.1 MiB/s
+done
+Bytes transferred = 91226394 (570011a hex)
+Saving Environment to MMC... Writing to MMC(0)... OK
+
+[0;33m*** Loaded 91226394 (0x570011a) bytes at 0x50000000 ***[0m
+
+## Checking hash(es) for FIT Image at 50000000 ...
+   Hash(es) for Image 0 (kernel-1): crc32+ sha1+ 
+   Hash(es) for Image 1 (fdt-1): crc32+ sha1+ 
+   Hash(es) for Image 2 (fdt-mt7988a-bananapi-bpi-r4-emmc): crc32+ sha1+ 
+   Hash(es) for Image 3 (fdt-mt7988a-bananapi-bpi-r4-rtc): crc32+ sha1+ 
+   Hash(es) for Image 4 (fdt-mt7988a-bananapi-bpi-r4-sd): crc32+ sha1+ 
+   Hash(es) for Image 5 (rootfs-1): crc32+ sha1+ 
+Writing 0x570011a bytes to partition 'production'
+Writing UDA from 0x50000000 to 0xb00000, size 0x570011a ... OK
+Verifying from 0xb00000 to 0x6200119, size 0x570011a ... OK
+
+[0;33m*** Firmware upgrade completed! ***[0m
+
+Reading UDA from 0xb00000 to 0x50000000, size 0x200 ... OK
+Reading UDA from 0xb00200 to 0x50000200, size 0xe00 ... OK
+Reading UDA from 0xb01000 to 0x50001000, size 0x56fc000 ... OK
+## Loading kernel (any) from FIT Image at 50000000 ...
+   Using 'config-mt7988a-bananapi-bpi-r4-pro' configuration
+   Trying 'kernel-1' kernel subimage
+     Description:  ARM64 OpenWrt Linux-6.12.94
+     Type:         Kernel Image
+     Compression:  gzip compressed
+     Data Start:   0x50001000
+     Data Size:    7392056 Bytes = 7 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x46000000
+     Entry Point:  0x46000000
+     Hash algo:    crc32
+     Hash value:   6f0a6f51
+     Hash algo:    sha1
+     Hash value:   436de00de2470b1536aa98c45466e00f792d1277
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'config-mt7988a-bananapi-bpi-r4-pro' configuration
+   Trying 'fdt-1' fdt subimage
+     Description:  ARM64 OpenWrt bananapi_bpi-r4-pro device tree blob
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x5070e000
+     Data Size:    58999 Bytes = 57.6 KiB
+     Architecture: AArch64
+     Load Address: 0x45f00000
+     Hash algo:    crc32
+     Hash value:   6decc602
+     Hash algo:    sha1
+     Hash value:   42830f866c06b1bb71b0906e3cc38b4e22dbed77
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+   Loading fdt from 0x5070e000 to 0x45f00000
+   Booting using the fdt blob at 0x45f00000
+Working FDT set to 45f00000
+## Loading loadables (any) from FIT Image at 50000000 ...
+   Trying 'rootfs-1' loadables subimage
+     Description:  ARM64 OpenWrt bananapi_bpi-r4-pro rootfs
+     Type:         Filesystem Image
+     Compression:  uncompressed
+     Data Start:   0x50720000
+     Data Size:    83742720 Bytes = 79.9 MiB
+     Hash algo:    crc32
+     Hash value:   ee3072c8
+     Hash algo:    sha1
+     Hash value:   aec8f2a2584aedc3c8e997115b2d4e5d8df9c360
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+   Uncompressing Kernel Image to 46000000
+   Loading Device Tree to 00000000fe7e8000, end 00000000fe7f9676 ... OK
+Working FDT set to fe7e8000
+
+Starting kernel ...
+
+[    0.000000] Linux version 6.12.94 (builder@buildhost) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.3.0 r0-7c3e2b1) 14.3.0, GNU ld (GNU Binutils) 2.44) #0 SMP Sat Jul 11 21:48:49 2026
+[    0.000000] Kernel command line: console=ttyS0,115200n1 loglevel=6  			    earlycon=uart8250,mmio32,0x11000000 			    pci=pcie_bus_perf ubi.block=0,firmware root=/dev/fit0 			    rootwait
+[    0.000000] random: crng init done
+[    0.000750] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.024613] SCSI subsystem initialized
+[    0.066053] mtk-xsphy soc:xs-phy@11e10000: failed to get ref_clk(id-1)
+[    0.073518] /soc/pcie@11290000: Failed to get clk index: 0 ret: -517
+[    0.079967] mtk-pcie-gen3 11290000.pcie: failed to get clocks
+[    0.085882] /soc/pcie@11300000: Failed to get clk index: 0 ret: -517
+[    0.092324] mtk-pcie-gen3 11300000.pcie: failed to get clocks
+[    0.098255] /soc/pcie@11310000: Failed to get clk index: 0 ret: -517
+[    0.104694] mtk-pcie-gen3 11310000.pcie: failed to get clocks
+[    0.182172] 5 fixed-partitions partitions found on MTD device spi0.0
+[    0.188667] Creating 5 MTD partitions on "spi0.0":
+[    0.193532] 0x000000000000-0x000000100000 : "BL2"
+[    0.199114] 0x000000100000-0x000000180000 : "u-boot-env"
+[    0.204882] 0x000000180000-0x000000580000 : "Factory"
+[    0.212889] 0x000000580000-0x000000780000 : "FIP"
+[    0.219030] 0x000000780000-0x000007800000 : "ubi"
+[    0.296530] ubi0: default fastmap pool size: 45
+[    0.301071] ubi0: default fastmap WL pool size: 22
+[    0.305852] ubi0: attaching mtd4
+[    1.065157] ubi0: scanning is finished
+[    1.077620] ubi0 warning: ubi_read_volume_table: static volume 3 misses 1 LEBs - corrupted
+[    1.085890] ubi0 error: ubi_read_volume_table: not enough PEBs, required 964, available 900
+[    1.094324] ubi0 error: ubi_attach_mtd_dev: failed to attach mtd4, error -28
+[    1.104382] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[    1.278245] OF: /thermal-zones/cpu-thermal/cooling-maps/cpu-active-hot: could not get #cooling-cells for /cpus/cpu@1
+[    1.288794] thermal_sys: Add a cooling_device property with at least one device
+[    1.313150] mtk-pcie-gen3 11280000.pcie: failed to get max link width
+[    1.639471] mtk-pcie-gen3 11280000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    1.648273] mtk-pcie-gen3 11280000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    1.657379] mtk-pcie-gen3 11290000.pcie: failed to get max link width
+[    1.979467] mtk-pcie-gen3 11290000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    1.988245] mtk-pcie-gen3 11290000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    1.997123] mtk-pcie-gen3 11300000.pcie: failed to get max link width
+[    2.319466] mtk-pcie-gen3 11300000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    2.328244] mtk-pcie-gen3 11300000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    2.337336] mtk-pcie-gen3 11310000.pcie: failed to get max link width
+[    2.659476] mtk-pcie-gen3 11310000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    2.668257] mtk-pcie-gen3 11310000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    2.677956] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[    2.801786] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[    2.811652] OF: /thermal-zones/cpu-thermal/cooling-maps/cpu-active-hot: could not get #cooling-cells for /cpus/cpu@1
+[    2.822180] thermal_sys: Add a cooling_device property with at least one device
+[    2.829992] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[    2.961715] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[    2.971291] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[    3.100702] ------------[ cut here ]------------
+[    3.105324] WARNING: CPU: 0 PID: 44 at notifier_chain_register+0x58/0x80
+[    3.112211] ---[ end trace 0000000000000000 ]---
+[    3.116904] ------------[ cut here ]------------
+[    3.121519] WARNING: CPU: 0 PID: 44 at notifier_chain_register+0x58/0x80
+[    3.128387] ---[ end trace 0000000000000000 ]---
+[    3.133070] ------------[ cut here ]------------
+[    3.137679] WARNING: CPU: 0 PID: 44 at notifier_chain_register+0x58/0x80
+[    3.144540] ---[ end trace 0000000000000000 ]---
+[    3.150017] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[   13.289669] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[   13.410705] ------------[ cut here ]------------
+[   13.415325] WARNING: CPU: 0 PID: 45 at notifier_chain_register+0x58/0x80
+[   13.422210] ---[ end trace 0000000000000000 ]---
+[   13.427871] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[   13.437274] platform 15020000.switch: deferred probe pending: (reason unknown)
+[   13.444498] platform 15100000.ethernet: deferred probe pending: (reason unknown)
+
+
+
+
+
+
+
+                                   �
+F0: 102B 0000
+FA: 1042 0000
+FA: 1042 0000 [0200]
+F9: 1041 0000
+F3: 0000 0000 [0200]
+V0: 0000 0000 [0001]
+00: 0000 0000
+BP: 0600 0041 [0000]
+G0: 1190 0000
+EC: 0000 0000 [2000]
+MK: 0000 0000 [0000]
+T0: 0000 0100 [0101]
+Jump to BL
+
+NOTICE:  BL2: v2.15.0(release):3f2a91c07
+NOTICE:  BL2: Built : 16:52:14, Jul  7 2026
+NOTICE:  WDT: Cold boot
+NOTICE:  WDT: disabled
+NOTICE:  CPU: MT7988
+NOTICE:  EMI: DDR4 4BG mode
+NOTICE:  EMI: Using DDR comb settings
+NOTICE:  User's DDR ODT Settings:
+NOTICE:  DDR3 RTT_NOM Refer FW: YES, RTT_RW Refer FW: YES
+NOTICE:  EMI: complex R/W mem test passed
+NOTICE:  DRAM: 8192MB
+NOTICE:  LVTS: Enable thermal HW reset
+NOTICE:  GPTDBG: read lba=0 size=512 bytes_read=512
+NOTICE:  GPTDBG: MBR entry@446 type=0xee  bootsig@510=55 aa (want ee / 55 aa)
+NOTICE:  GPTDBG: 0000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+NOTICE:  GPTDBG: 0010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+NOTICE:  GPTDBG: MBR ok, type=0xee first_lba=1 sectors=0xe8ffff
+NOTICE:  GPTDBG: GPT hdr ok @off=512 crc=0x5ca9fa31 list_num=128 part_size=128 part_lba=2 part_crc=0x523127f8
+NOTICE:  GPTDBG: GPT array CRC ok 0x523127f8, 4 valid entries
+NOTICE:  Located partition 'fip' at 0x900000, size 0x200000
+NOTICE:  BL2: Booting BL31
+NOTICE:  BL31: v2.15.0(release):3f2a91c07-dirty
+NOTICE:  BL31: Built : 17:11:36, Jul  7 2026
+
+
+U-Boot 2026.07-g5d1e8a04b2c6 (Jul 21 2026 - 09:15:02 +0800)
+
+CPU:   MediaTek MT7988
+Model: mt7988-rfb
+       (mediatek,mt7988-emmc-rfb)
+DRAM:  8 GiB
+Core:  55 devices, 16 uclasses, devicetree: separate
+MMC:   mmc@11230000: 0
+Loading Environment from MMC...Reading from MMC(0)... Loading Environment from MMC... OK
+In:    serial@11000000
+Out:   serial@11000000
+Err:   serial@11000000
+Net:   MediaTek MT7988 built-in switch
+eth0: ethernet@15110100Firmware loaded, date 2024/10/30, ver 10.0.0
+, eth1: ethernet@15110200ethernet@15110300 loading firmware version 'v5.6.9 Mediatek Mediatek 23B 100522 05:37:14'
+ethernet@15110300 crc mismatch: calculated 0x8830 phy 0x0000
+, eth2: ethernet@15110300
+[?25l[2J[1;1H[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H[7m1. Startup system (Default)[0m[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[17;3HHit any key to stop autoboot: 4 [17;1H[2K[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H[7m2. Upgrade firmware[0m[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H2. Upgrade firmware[6;7H[7m3. Upgrade ATF BL2[0m[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H[7m4. Upgrade ATF FIP[0m[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H[7m5.   Upgrade ATF BL31 only[0m[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H[7m6.   Upgrade bootloader only[0m[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H[7m7. Upgrade partition table[0m[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H[7m8. Upgrade single image[0m[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H[7m9. Load image[0m[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7H[7ma. Start Web failsafe[0m[14;7Hb. Change boot configuration[15;7H0. Exit[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7H[7mb. Change boot configuration[0m[15;7H0. Exit[?25h[2J[1;1HReading UDA from 0xb00000 to 0x50000000, size 0x200 ... OK
+Reading UDA from 0xb00200 to 0x50000200, size 0xe00 ... OK
+Reading UDA from 0xb01000 to 0x50001000, size 0x56fc000 ... OK
+[?25l[2J[1;1H[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K[7m	Save changes & Quit
+[0m[2K	Discard changes & Quit
+[2K	Reset to default
+[2K	Clear all
+[2K	Append mt7988a-bananapi-bpi-r4-emmc
+[2K	Append mt7988a-bananapi-bpi-r4-rtc
+[2K	Append mt7988a-bananapi-bpi-r4-sd
+[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K	Save changes & Quit
+[2K[7m	Discard changes & Quit
+[0m[2K	Reset to default
+[2K	Clear all
+[2K	Append mt7988a-bananapi-bpi-r4-emmc
+[2K	Append mt7988a-bananapi-bpi-r4-rtc
+[2K	Append mt7988a-bananapi-bpi-r4-sd
+[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K	Save changes & Quit
+[2K	Discard changes & Quit
+[2K[7m	Reset to default
+[0m[2K	Clear all
+[2K	Append mt7988a-bananapi-bpi-r4-emmc
+[2K	Append mt7988a-bananapi-bpi-r4-rtc
+[2K	Append mt7988a-bananapi-bpi-r4-sd
+[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K	Save changes & Quit
+[2K	Discard changes & Quit
+[2K	Reset to default
+[2K[7m	Clear all
+[0m[2K	Append mt7988a-bananapi-bpi-r4-emmc
+[2K	Append mt7988a-bananapi-bpi-r4-rtc
+[2K	Append mt7988a-bananapi-bpi-r4-sd
+[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K	Save changes & Quit
+[2K	Discard changes & Quit
+[2K	Reset to default
+[2K	Clear all
+[2K[7m	Append mt7988a-bananapi-bpi-r4-emmc
+[0m[2K	Append mt7988a-bananapi-bpi-r4-rtc
+[2K	Append mt7988a-bananapi-bpi-r4-sd
+[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K	Save changes & Quit
+[2K	Discard changes & Quit
+[2K	Reset to default
+[2K[7m	Clear all
+[0m[2K	Append mt7988a-bananapi-bpi-r4-emmc
+[2K	Append mt7988a-bananapi-bpi-r4-rtc
+[2K	Append mt7988a-bananapi-bpi-r4-sd
+[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K	Save changes & Quit
+[2K	Discard changes & Quit
+[2K	Reset to default
+[2K	Clear all
+[2K[7m	Append mt7988a-bananapi-bpi-r4-emmc
+[0m[2K	Append mt7988a-bananapi-bpi-r4-rtc
+[2K	Append mt7988a-bananapi-bpi-r4-sd
+[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K	Save changes & Quit
+[2K	Discard changes & Quit
+[2K	Reset to default
+[2K	Clear all
+[2K	Append mt7988a-bananapi-bpi-r4-emmc
+[2K[7m	Append mt7988a-bananapi-bpi-r4-rtc
+[0m[2K	Append mt7988a-bananapi-bpi-r4-sd
+[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K	Save changes & Quit
+[2K	Discard changes & Quit
+[2K	Reset to default
+[2K	Clear all
+[2K	Append mt7988a-bananapi-bpi-r4-emmc
+[2K	Append mt7988a-bananapi-bpi-r4-rtc
+[2K[7m	Append mt7988a-bananapi-bpi-r4-sd
+[0m[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K	Save changes & Quit
+[2K	Discard changes & Quit
+[2K	Reset to default
+[2K	Clear all
+[2K	Append mt7988a-bananapi-bpi-r4-emmc
+[2K[7m	Append mt7988a-bananapi-bpi-r4-rtc
+[0m[2K	Append mt7988a-bananapi-bpi-r4-sd
+[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K	Save changes & Quit
+[2K	Discard changes & Quit
+[2K	Reset to default
+[2K	Clear all
+[2K[7m	Append mt7988a-bananapi-bpi-r4-emmc
+[0m[2K	Append mt7988a-bananapi-bpi-r4-rtc
+[2K	Append mt7988a-bananapi-bpi-r4-sd
+[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K	Save changes & Quit
+[2K	Discard changes & Quit
+[2K	Reset to default
+[2K[7m	Clear all
+[0m[2K	Append mt7988a-bananapi-bpi-r4-emmc
+[2K	Append mt7988a-bananapi-bpi-r4-rtc
+[2K	Append mt7988a-bananapi-bpi-r4-sd
+[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K	Save changes & Quit
+[2K	Discard changes & Quit
+[2K[7m	Reset to default
+[0m[2K	Clear all
+[2K	Append mt7988a-bananapi-bpi-r4-emmc
+[2K	Append mt7988a-bananapi-bpi-r4-rtc
+[2K	Append mt7988a-bananapi-bpi-r4-sd
+[?25h[2J[1;1H[?25l[2J[1;1H[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K[7m	Save changes & Quit
+[0m[2K	Discard changes & Quit
+[2K	Reset to default
+[2K	Clear all
+[2K	Append mt7988a-bananapi-bpi-r4-emmc
+[2K	Append mt7988a-bananapi-bpi-r4-rtc
+[2K	Append mt7988a-bananapi-bpi-r4-sd
+[1;1H[2K[2K		*** MediaTek Image Boot Configuration ***
+[2K
+[2K[4;36mbootconf[0m: 
+[2K[4;36mbootconf_extra[0m: 
+[2K
+[2KPress UP/DOWN to move, ENTER to select
+[2K
+[2K	Save changes & Quit
+[2K[7m	Discard changes & Quit
+[0m[2K	Reset to default
+[2K	Clear all
+[2K	Append mt7988a-bananapi-bpi-r4-emmc
+[2K	Append mt7988a-bananapi-bpi-r4-rtc
+[2K	Append mt7988a-bananapi-bpi-r4-sd
+[?25h[2J[1;1H[?25l[2J[1;1H[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H[7m1. Startup system (Default)[0m[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H[7m2. Upgrade firmware[0m[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[?25h[2J[1;1H
+[0;33m*** Upgrading Firmware ***[0m
+
+[4;36mRun image after upgrading? (Y/n):[0m Y
+
+[0;33mAvailable load methods:[0m
+    0 - TFTP client (Default)
+    1 - Xmodem
+    2 - Ymodem
+    3 - Kermit
+    4 - S-Record
+    5 - RAM
+
+[0;33mSelect (enter for default):[0m 0
+
+[4;36mInput U-Boot's IP address:[0m 192.168.1.1
+[4;36mInput TFTP server's IP address:[0m 192.168.1.55
+[4;36mInput IP netmask:[0m 255.255.255.0
+[4;36mInput file name:[0m openwrt-mediatek-filogic-bananapi_bpi-r4-pro-squashfs-sysupgrade.itb
+
+Using ethernet@15110100 device
+TFTP from server 192.168.1.55; our IP address is 192.168.1.1
+Filename 'openwrt-mediatek-filogic-bananapi_bpi-r4-pro-squashfs-sysupgrade.itb'.
+Load address: 0x50000000
+Loading: *#################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 ########################################
+	 6.7 MiB/s
+done
+Bytes transferred = 91226394 (570011a hex)
+Saving Environment to MMC... Writing to redundant MMC(0)... OK
+
+[0;33m*** Loaded 91226394 (0x570011a) bytes at 0x50000000 ***[0m
+
+## Checking hash(es) for FIT Image at 50000000 ...
+   Hash(es) for Image 0 (kernel-1): crc32+ sha1+ 
+   Hash(es) for Image 1 (fdt-1): crc32+ sha1+ 
+   Hash(es) for Image 2 (fdt-mt7988a-bananapi-bpi-r4-emmc): crc32+ sha1+ 
+   Hash(es) for Image 3 (fdt-mt7988a-bananapi-bpi-r4-rtc): crc32+ sha1+ 
+   Hash(es) for Image 4 (fdt-mt7988a-bananapi-bpi-r4-sd): crc32+ sha1+ 
+   Hash(es) for Image 5 (rootfs-1): crc32+ sha1+ 
+Writing 0x570011a bytes to partition 'production'
+Writing UDA from 0x50000000 to 0xb00000, size 0x570011a ... OK
+Verifying from 0xb00000 to 0x6200119, size 0x570011a ... OK
+
+[0;33m*** Firmware upgrade completed! ***[0m
+
+Reading UDA from 0xb00000 to 0x50000000, size 0x200 ... OK
+Reading UDA from 0xb00200 to 0x50000200, size 0xe00 ... OK
+Reading UDA from 0xb01000 to 0x50001000, size 0x56fc000 ... OK
+## Loading kernel (any) from FIT Image at 50000000 ...
+   Using 'config-mt7988a-bananapi-bpi-r4-pro' configuration
+   Trying 'kernel-1' kernel subimage
+     Description:  ARM64 OpenWrt Linux-6.12.94
+     Type:         Kernel Image
+     Compression:  gzip compressed
+     Data Start:   0x50001000
+     Data Size:    7392056 Bytes = 7 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x46000000
+     Entry Point:  0x46000000
+     Hash algo:    crc32
+     Hash value:   6f0a6f51
+     Hash algo:    sha1
+     Hash value:   436de00de2470b1536aa98c45466e00f792d1277
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'config-mt7988a-bananapi-bpi-r4-pro' configuration
+   Trying 'fdt-1' fdt subimage
+     Description:  ARM64 OpenWrt bananapi_bpi-r4-pro device tree blob
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x5070e000
+     Data Size:    58999 Bytes = 57.6 KiB
+     Architecture: AArch64
+     Load Address: 0x45f00000
+     Hash algo:    crc32
+     Hash value:   6decc602
+     Hash algo:    sha1
+     Hash value:   42830f866c06b1bb71b0906e3cc38b4e22dbed77
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+   Loading fdt from 0x5070e000 to 0x45f00000
+   Booting using the fdt blob at 0x45f00000
+Working FDT set to 45f00000
+## Loading loadables (any) from FIT Image at 50000000 ...
+   Trying 'rootfs-1' loadables subimage
+     Description:  ARM64 OpenWrt bananapi_bpi-r4-pro rootfs
+     Type:         Filesystem Image
+     Compression:  uncompressed
+     Data Start:   0x50720000
+     Data Size:    83742720 Bytes = 79.9 MiB
+     Hash algo:    crc32
+     Hash value:   ee3072c8
+     Hash algo:    sha1
+     Hash value:   aec8f2a2584aedc3c8e997115b2d4e5d8df9c360
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+   Uncompressing Kernel Image to 46000000
+   Loading Device Tree to 00000000fe7e8000, end 00000000fe7f9676 ... OK
+Working FDT set to fe7e8000
+
+Starting kernel ...
+
+[    0.000000] Linux version 6.12.94 (builder@buildhost) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.3.0 r0-7c3e2b1) 14.3.0, GNU ld (GNU Binutils) 2.44) #0 SMP Sat Jul 11 21:48:49 2026
+[    0.000000] Kernel command line: console=ttyS0,115200n1 loglevel=6  			    earlycon=uart8250,mmio32,0x11000000 			    pci=pcie_bus_perf ubi.block=0,firmware root=/dev/fit0 			    rootwait
+[    0.000000] random: crng init done
+[    0.000751] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.024586] SCSI subsystem initialized
+[    0.066372] mtk-xsphy soc:xs-phy@11e10000: failed to get ref_clk(id-1)
+[    0.073817] /soc/pcie@11290000: Failed to get clk index: 0 ret: -517
+[    0.080265] mtk-pcie-gen3 11290000.pcie: failed to get clocks
+[    0.086183] /soc/pcie@11300000: Failed to get clk index: 0 ret: -517
+[    0.092629] mtk-pcie-gen3 11300000.pcie: failed to get clocks
+[    0.098562] /soc/pcie@11310000: Failed to get clk index: 0 ret: -517
+[    0.105007] mtk-pcie-gen3 11310000.pcie: failed to get clocks
+[    0.182424] 5 fixed-partitions partitions found on MTD device spi0.0
+[    0.188915] Creating 5 MTD partitions on "spi0.0":
+[    0.193754] 0x000000000000-0x000000100000 : "BL2"
+[    0.199291] 0x000000100000-0x000000180000 : "u-boot-env"
+[    0.205056] 0x000000180000-0x000000580000 : "Factory"
+[    0.213064] 0x000000580000-0x000000780000 : "FIP"
+[    0.219185] 0x000000780000-0x000007800000 : "ubi"
+[    0.296193] ubi0: default fastmap pool size: 45
+[    0.300729] ubi0: default fastmap WL pool size: 22
+[    0.305510] ubi0: attaching mtd4
+[    1.058087] ubi0: scanning is finished
+[    1.070554] ubi0 warning: ubi_read_volume_table: static volume 3 misses 1 LEBs - corrupted
+[    1.078819] ubi0 error: ubi_read_volume_table: not enough PEBs, required 964, available 900
+[    1.087259] ubi0 error: ubi_attach_mtd_dev: failed to attach mtd4, error -28
+[    1.097310] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[    1.268588] OF: /thermal-zones/cpu-thermal/cooling-maps/cpu-active-hot: could not get #cooling-cells for /cpus/cpu@1
+[    1.279137] thermal_sys: Add a cooling_device property with at least one device
+[    1.303501] mtk-pcie-gen3 11280000.pcie: failed to get max link width
+[    1.629459] mtk-pcie-gen3 11280000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    1.638264] mtk-pcie-gen3 11280000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    1.647361] mtk-pcie-gen3 11290000.pcie: failed to get max link width
+[    1.969456] mtk-pcie-gen3 11290000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    1.978234] mtk-pcie-gen3 11290000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    1.987119] mtk-pcie-gen3 11300000.pcie: failed to get max link width
+[    2.309456] mtk-pcie-gen3 11300000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    2.318232] mtk-pcie-gen3 11300000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    2.327116] mtk-pcie-gen3 11310000.pcie: failed to get max link width
+[    2.649460] mtk-pcie-gen3 11310000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    2.658263] mtk-pcie-gen3 11310000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    2.668109] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[    2.791736] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[    2.801596] OF: /thermal-zones/cpu-thermal/cooling-maps/cpu-active-hot: could not get #cooling-cells for /cpus/cpu@1
+[    2.812129] thermal_sys: Add a cooling_device property with at least one device
+[    2.819950] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[    2.950678] ------------[ cut here ]------------
+[    2.955299] WARNING: CPU: 0 PID: 12 at notifier_chain_register+0x58/0x80
+[    2.962181] ---[ end trace 0000000000000000 ]---
+[    2.966871] ------------[ cut here ]------------
+[    2.971487] WARNING: CPU: 0 PID: 12 at notifier_chain_register+0x58/0x80
+[    2.978351] ---[ end trace 0000000000000000 ]---
+[    2.983026] ------------[ cut here ]------------
+[    2.987635] WARNING: CPU: 0 PID: 12 at notifier_chain_register+0x58/0x80
+[    2.994496] ---[ end trace 0000000000000000 ]---
+[    3.000002] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[    3.009589] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[    3.130685] ------------[ cut here ]------------
+[    3.135307] WARNING: CPU: 0 PID: 12 at notifier_chain_register+0x58/0x80
+[    3.142190] ---[ end trace 0000000000000000 ]---
+[    3.147814] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[   13.289639] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[   13.410687] ------------[ cut here ]------------
+[   13.415308] WARNING: CPU: 0 PID: 368 at notifier_chain_register+0x58/0x80
+[   13.422281] ---[ end trace 0000000000000000 ]---
+[   13.426978] ------------[ cut here ]------------
+[   13.431595] WARNING: CPU: 0 PID: 368 at notifier_chain_register+0x58/0x80
+[   13.438546] ---[ end trace 0000000000000000 ]---
+[   13.443230] ------------[ cut here ]------------
+[   13.447840] WARNING: CPU: 0 PID: 368 at notifier_chain_register+0x58/0x80
+[   13.454786] ---[ end trace 0000000000000000 ]---
+[   13.460310] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[   13.469560] platform 15020000.switch: deferred probe pending: (reason unknown)
+[   13.476773] platform 15100000.ethernet: deferred probe pending: (reason unknown)
+                                                                          �
+F0: 102B 0000
+FA: 1042 0000
+FA: 1042 0000 [0200]
+F9: 1041 0000
+F3: 0000 0000 [0200]
+V0: 0000 0000 [0001]
+00: 0000 0000
+BP: 0600 0041 [0000]
+G0: 1190 0000
+EC: 0000 0000 [2000]
+MK: 0000 0000 [0000]
+T0: 0000 0100 [0101]
+Jump to BL
+
+NOTICE:  BL2: v2.15.0(release):3f2a91c07
+NOTICE:  BL2: Built : 16:52:14, Jul  7 2026
+NOTICE:  WDT: Cold boot
+NOTICE:  WDT: disabled
+NOTICE:  CPU: MT7988
+NOTICE:  EMI: DDR4 4BG mode
+NOTICE:  EMI: Using DDR comb settings
+NOTICE:  User's DDR ODT Settings:
+NOTICE:  DDR3 RTT_NOM Refer FW: YES, RTT_RW Refer FW: YES
+NOTICE:  EMI: complex R/W mem test passed
+NOTICE:  DRAM: 8192MB
+NOTICE:  LVTS: Enable thermal HW reset
+NOTICE:  GPTDBG: read lba=0 size=512 bytes_read=512
+NOTICE:  GPTDBG: MBR entry@446 type=0xee  bootsig@510=55 aa (want ee / 55 aa)
+NOTICE:  GPTDBG: 0000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+NOTICE:  GPTDBG: 0010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+NOTICE:  GPTDBG: MBR ok, type=0xee first_lba=1 sectors=0xe8ffff
+NOTICE:  GPTDBG: GPT hdr ok @off=512 crc=0x5ca9fa31 list_num=128 part_size=128 part_lba=2 part_crc=0x523127f8
+NOTICE:  GPTDBG: GPT array CRC ok 0x523127f8, 4 valid entries
+NOTICE:  Located partition 'fip' at 0x900000, size 0x200000
+NOTICE:  BL2: Booting BL31
+NOTICE:  BL31: v2.15.0(release):3f2a91c07-dirty
+NOTICE:  BL31: Built : 17:11:36, Jul  7 2026
+
+
+U-Boot 2026.07-g5d1e8a04b2c6 (Jul 21 2026 - 09:15:02 +0800)
+
+CPU:   MediaTek MT7988
+Model: mt7988-rfb
+       (mediatek,mt7988-emmc-rfb)
+DRAM:  8 GiB
+Core:  55 devices, 16 uclasses, devicetree: separate
+MMC:   mmc@11230000: 0
+Loading Environment from MMC...Reading from redundant MMC(0)... Loading Environment from MMC... OK
+In:    serial@11000000
+Out:   serial@11000000
+Err:   serial@11000000
+Net:   MediaTek MT7988 built-in switch
+eth0: ethernet@15110100Firmware loaded, date 2024/10/30, ver 10.0.0
+, eth1: ethernet@15110200ethernet@15110300 loading firmware version 'v5.6.9 Mediatek Mediatek 23B 100522 05:37:14'
+ethernet@15110300 crc mismatch: calculated 0x8830 phy 0x0000
+, eth2: ethernet@15110300
+[?25l[2J[1;1H[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H[7m1. Startup system (Default)[0m[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[17;3HHit any key to stop autoboot: 4 [17;3HHit any key to stop autoboot: 3 [17;1H[2K[?25h[2J[1;1HMT7988> mmc part
+
+Partition Map for mmc device 0  --   Partition Type: EFI
+
+Part	Start LBA	End LBA		Name
+	Attributes
+	Type GUID
+	Partition GUID
+  1	0x00002000	0x000027ff	"u-boot-env"
+	attrs:	0x0000000000000000
+	type:	3de21764-95bd-54bd-a5c3-4abe786f38a8
+		(u-boot-env)
+	guid:	1d93e0cd-e9af-5ccd-9990-22e72a784942
+  2	0x00002800	0x000047ff	"factory"
+	attrs:	0x0000000000000000
+	type:	0fc63daf-8483-4772-8e79-3d69d8477de4
+		(linux)
+	guid:	eb2757ab-10cc-55a7-8575-cdda3abab9bf
+  3	0x00004800	0x000057ff	"fip"
+	attrs:	0x0000000000000000
+	type:	0fc63daf-8483-4772-8e79-3d69d8477de4
+		(linux)
+	guid:	f97c6291-e152-55d4-bdb3-fdcdca96812b
+  4	0x00005800	0x00da77ff	"production"
+	attrs:	0x0000000000000000
+	type:	0fc63daf-8483-4772-8e79-3d69d8477de4
+		(linux)
+	guid:	b773ca4b-5b60-5723-8ee6-0546222813e5
+MT7988> bootmenu
+[?25l[2J[1;1H[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H[7m1. Startup system (Default)[0m[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[17;3HHit any key to stop autoboot: 2 [17;1H[2K[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H[7m2. Upgrade firmware[0m[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[?25h[2J[1;1H
+[0;33m*** Upgrading Firmware ***[0m
+
+[4;36mRun image after upgrading? (Y/n):[0m U
+
+[0;33mAvailable load methods:[0m
+    0 - TFTP client (Default)
+    1 - Xmodem
+    2 - Ymodem
+    3 - Kermit
+    4 - S-Record
+    5 - RAM
+
+[0;33mSelect (enter for default):[0m 
+
+[93;41m*** Invalid selection! ***[0m
+MT7988> bootmenu
+[?25l[2J[1;1H[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H[7m1. Startup system (Default)[0m[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[17;3HHit any key to stop autoboot: 2 [17;1H[2K[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H1. Startup system (Default)[5;7H[7m2. Upgrade firmware[0m[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[?25h[2J[1;1H
+[0;33m*** Upgrading Firmware ***[0m
+
+[4;36mRun image after upgrading? (Y/n):[0m Y
+
+[0;33mAvailable load methods:[0m
+    0 - TFTP client (Default)
+    1 - Xmodem
+    2 - Ymodem
+    3 - Kermit
+    4 - S-Record
+    5 - RAM
+
+[0;33mSelect (enter for default):[0m 0
+
+[4;36mInput U-Boot's IP address:[0m 192.168.1.1
+[4;36mInput TFTP server's IP address:[0m 192.168.1.55
+[4;36mInput IP netmask:[0m 255.255.255.0
+[4;36mInput file name:[0m openwrt-mediatek-filogic-bananapi_bpi-r4-pro-squashfs-sysupgrade.itb                                                                    openwrt-mediatek-filogic-mediatek_mt7988a-rfb-squashfs-sysupgrade.itb
+
+Using ethernet@15110100 device
+TFTP from server 192.168.1.55; our IP address is 192.168.1.1
+Filename 'openwrt-mediatek-filogic-mediatek_mt7988a-rfb-squashfs-sysupgrade.itb'.
+Load address: 0x50000000
+Loading: *#################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 ##########################################################
+	 6.8 MiB/s
+done
+Bytes transferred = 91488540 (574011c hex)
+Saving Environment to MMC... Writing to MMC(0)... OK
+
+[0;33m*** Loaded 91488540 (0x574011c) bytes at 0x50000000 ***[0m
+
+## Checking hash(es) for FIT Image at 50000000 ...
+   Hash(es) for Image 0 (kernel-1): crc32+ sha1+ 
+   Hash(es) for Image 1 (fdt-1): crc32+ sha1+ 
+   Hash(es) for Image 2 (fdt-mt7988a-rfb-emmc): crc32+ sha1+ 
+   Hash(es) for Image 3 (fdt-mt7988a-rfb-sd): crc32+ sha1+ 
+   Hash(es) for Image 4 (fdt-mt7988a-rfb-snfi-nand): crc32+ sha1+ 
+   Hash(es) for Image 5 (fdt-mt7988a-rfb-spim-nand): crc32+ sha1+ 
+   Hash(es) for Image 6 (fdt-mt7988a-rfb-spim-nand-factory): crc32+ sha1+ 
+   Hash(es) for Image 7 (fdt-mt7988a-rfb-spim-nand-nmbm): crc32+ sha1+ 
+   Hash(es) for Image 8 (fdt-mt7988a-rfb-spim-nor): crc32+ sha1+ 
+   Hash(es) for Image 9 (fdt-mt7988a-rfb-eth0-gsw): crc32+ sha1+ 
+   Hash(es) for Image 10 (fdt-mt7988a-rfb-eth1-aqr): crc32+ sha1+ 
+   Hash(es) for Image 11 (fdt-mt7988a-rfb-eth1-an8831x): crc32+ sha1+ 
+   Hash(es) for Image 12 (fdt-mt7988a-rfb-eth1-an8833x): crc32+ sha1+ 
+   Hash(es) for Image 13 (fdt-mt7988a-rfb-eth1-cux3410): crc32+ sha1+ 
+   Hash(es) for Image 14 (fdt-mt7988a-rfb-eth1-i2p5g-phy): crc32+ sha1+ 
+   Hash(es) for Image 15 (fdt-mt7988a-rfb-eth1-mxl): crc32+ sha1+ 
+   Hash(es) for Image 16 (fdt-mt7988a-rfb-eth1-sfp): crc32+ sha1+ 
+   Hash(es) for Image 17 (fdt-mt7988a-rfb-eth1-sfp-an8831x): crc32+ sha1+ 
+   Hash(es) for Image 18 (fdt-mt7988a-rfb-eth1-sfp-an8833x): crc32+ sha1+ 
+   Hash(es) for Image 19 (fdt-mt7988a-rfb-eth1-sfp-aqr): crc32+ sha1+ 
+   Hash(es) for Image 20 (fdt-mt7988a-rfb-eth2-aqr): crc32+ sha1+ 
+   Hash(es) for Image 21 (fdt-mt7988a-rfb-eth2-an8831x): crc32+ sha1+ 
+   Hash(es) for Image 22 (fdt-mt7988a-rfb-eth2-an8833x): crc32+ sha1+ 
+   Hash(es) for Image 23 (fdt-mt7988a-rfb-eth2-cux3410): crc32+ sha1+ 
+   Hash(es) for Image 24 (fdt-mt7988a-rfb-eth2-mxl): crc32+ sha1+ 
+   Hash(es) for Image 25 (fdt-mt7988a-rfb-eth2-mxl86252-an8831x): crc32+ sha1+ 
+   Hash(es) for Image 26 (fdt-mt7988a-rfb-eth2-mxl86252-an8833x): crc32+ sha1+ 
+   Hash(es) for Image 27 (fdt-mt7988a-rfb-eth2-mxl86252-aqr): crc32+ sha1+ 
+   Hash(es) for Image 28 (fdt-mt7988a-rfb-eth2-sfp): crc32+ sha1+ 
+   Hash(es) for Image 29 (fdt-mt7988a-rfb-spidev): crc32+ sha1+ 
+   Hash(es) for Image 30 (fdt-mt7988a-rfb-4pcie): crc32+ sha1+ 
+   Hash(es) for Image 31 (fdt-mt7988a-rfb-2pcie): crc32+ sha1+ 
+   Hash(es) for Image 32 (fdt-mt7988a-rfb-m2-mkey): crc32+ sha1+ 
+   Hash(es) for Image 33 (fdt-mt7988d-rfb-2pcie): crc32+ sha1+ 
+   Hash(es) for Image 34 (fdt-filogic-wifi7): crc32+ sha1+ 
+   Hash(es) for Image 35 (fdt-filogic-wifi8): crc32+ sha1+ 
+   Hash(es) for Image 36 (fdt-filogic-binfile): crc32+ sha1+ 
+   Hash(es) for Image 37 (rootfs-1): crc32+ sha1+ 
+Writing 0x574011c bytes to partition 'production'
+Writing UDA from 0x50000000 to 0xb00000, size 0x574011c ... OK
+Verifying from 0xb00000 to 0x624011b, size 0x574011c ... OK
+
+[0;33m*** Firmware upgrade completed! ***[0m
+
+Reading UDA from 0xb00000 to 0x50000000, size 0x200 ... OK
+Reading UDA from 0xb00200 to 0x50000200, size 0x4e00 ... OK
+Reading UDA from 0xb05000 to 0x50005000, size 0x5701000 ... OK
+bootconf: config-1#mt7988a-rfb-emmc#mt7988a-rfb-eth1-i2p5g-phy#mt7988a-rfb-eth2-mxl86252-aqr#mt7988a-rfb-4pcie#mt7988a-rfb-m2-mkey
+## Loading kernel (any) from FIT Image at 50000000 ...
+   Using 'config-1' configuration
+   Trying 'kernel-1' kernel subimage
+     Description:  ARM64 OpenWrt Linux-6.12.94
+     Type:         Kernel Image
+     Compression:  gzip compressed
+     Data Start:   0x50005000
+     Data Size:    7392056 Bytes = 7 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x46000000
+     Entry Point:  0x46000000
+     Hash algo:    crc32
+     Hash value:   6f0a6f51
+     Hash algo:    sha1
+     Hash value:   436de00de2470b1536aa98c45466e00f792d1277
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'config-1' configuration
+   Trying 'fdt-1' fdt subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb device tree blob
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x50712000
+     Data Size:    49265 Bytes = 48.1 KiB
+     Architecture: AArch64
+     Load Address: 0x45f00000
+     Hash algo:    crc32
+     Hash value:   526cf0a8
+     Hash algo:    sha1
+     Hash value:   283ae91e587be5524e1fec099d6f9c28991eebac
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+   Loading fdt from 0x50712000 to 0x45f00000
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'mt7988a-rfb-emmc' configuration
+   Trying 'fdt-mt7988a-rfb-emmc' fdt subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb device tree overlay mt7988a-rfb-emmc
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x5071f000
+     Data Size:    1776 Bytes = 1.7 KiB
+     Architecture: AArch64
+     Hash algo:    crc32
+     Hash value:   f668f737
+     Hash algo:    sha1
+     Hash value:   f42507edf650d4478373a21f717f29d0f0797464
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'mt7988a-rfb-eth1-i2p5g-phy' configuration
+   Trying 'fdt-mt7988a-rfb-eth1-i2p5g-phy' fdt subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb device tree overlay mt7988a-rfb-eth1-i2p5g-phy
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x5072c000
+     Data Size:    775 Bytes = 775 Bytes
+     Architecture: AArch64
+     Hash algo:    crc32
+     Hash value:   685be550
+     Hash algo:    sha1
+     Hash value:   e6874dcb4c391fa735f06b615beca0b47edc51d2
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'mt7988a-rfb-eth2-mxl86252-aqr' configuration
+   Trying 'fdt-mt7988a-rfb-eth2-mxl86252-aqr' fdt subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb device tree overlay mt7988a-rfb-eth2-mxl86252-aqr
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x5073b000
+     Data Size:    3839 Bytes = 3.7 KiB
+     Architecture: AArch64
+     Hash algo:    crc32
+     Hash value:   4989004f
+     Hash algo:    sha1
+     Hash value:   254922e2088c9d5e0ed06d5bacd61e1f68039c30
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'mt7988a-rfb-4pcie' configuration
+   Trying 'fdt-mt7988a-rfb-4pcie' fdt subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb device tree overlay mt7988a-rfb-4pcie
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x5073e000
+     Data Size:    413 Bytes = 413 Bytes
+     Architecture: AArch64
+     Hash algo:    crc32
+     Hash value:   0e578fe2
+     Hash algo:    sha1
+     Hash value:   20f67f1acd7b04dba10042601be7f7154c0de812
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'mt7988a-rfb-m2-mkey' configuration
+   Trying 'fdt-mt7988a-rfb-m2-mkey' fdt subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb device tree overlay mt7988a-rfb-m2-mkey
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x50740000
+     Data Size:    818 Bytes = 818 Bytes
+     Architecture: AArch64
+     Hash algo:    crc32
+     Hash value:   7eb9b0a6
+     Hash algo:    sha1
+     Hash value:   ebd2163f1d6ae47f5c737e73340d8ccff4fe29bf
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+   Booting using the fdt blob at 0xffb10b10
+Working FDT set to ffb10b10
+## Loading loadables (any) from FIT Image at 50000000 ...
+   Trying 'rootfs-1' loadables subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb rootfs
+     Type:         Filesystem Image
+     Compression:  uncompressed
+     Data Start:   0x50745000
+     Data Size:    83628032 Bytes = 79.8 MiB
+     Hash algo:    crc32
+     Hash value:   87ba4478
+     Hash algo:    sha1
+     Hash value:   a75ca44b66ec099d2d84a858991e1b300abc52f4
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+   Uncompressing Kernel Image to 46000000
+   Loading Device Tree to 00000000fe7eb000, end 00000000fe7fa0ed ... OK
+Working FDT set to fe7eb000
+set /chosen/rootdisk to bootrom media: rootdisk-emmc (phandle 0x000000bb)
+FIT part for fitblk set to 'production'
+
+Starting kernel ...
+
+[    0.000000] Linux version 6.12.94 (builder@buildhost) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.3.0 r0-7c3e2b1) 14.3.0, GNU ld (GNU Binutils) 2.44) #0 SMP Sat Jul 11 21:48:49 2026
+[    0.000000] Kernel command line: console=ttyS0,115200n1 loglevel=6 			    earlycon=uart8250,mmio32,0x11000000 			    pci=pcie_bus_perf ubi.block=0,firmware root=/dev/fit0 			    rootwait
+[    0.000000] random: crng init done
+[    0.000740] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.023631] SCSI subsystem initialized
+[    0.065031] mtk-xsphy soc:xs-phy@11e10000: failed to get ref_clk(id-1)
+[    0.072474] /soc/pcie@11290000: Failed to get clk index: 0 ret: -517
+[    0.078920] mtk-pcie-gen3 11290000.pcie: failed to get clocks
+[    0.084834] /soc/pcie@11300000: Failed to get clk index: 0 ret: -517
+[    0.091277] mtk-pcie-gen3 11300000.pcie: failed to get clocks
+[    0.097210] /soc/pcie@11310000: Failed to get clk index: 0 ret: -517
+[    0.103648] mtk-pcie-gen3 11310000.pcie: failed to get clocks
+[    0.140373] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[    0.339375] mtk-pcie-gen3 11280000.pcie: failed to get max link width
+[    0.399120] GPT:Primary header LBA != Alt. header alternate_lba
+[    0.405037] GPT:1 != 15269887
+[    0.407996] GPT: Use GNU Parted to correct GPT errors.
+[    0.658499] mtk-pcie-gen3 11280000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    0.667293] mtk-pcie-gen3 11280000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    0.676402] mtk-pcie-gen3 11290000.pcie: failed to get max link width
+[    0.991341] mtk-pcie-gen3 11300000.pcie: failed to get max link width
+[    1.928500] mtk-pcie-gen3 11300000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    1.937307] mtk-pcie-gen3 11300000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    1.946388] mtk-pcie-gen3 11310000.pcie: failed to get max link width
+[    2.268487] mtk-pcie-gen3 11310000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    2.277264] mtk-pcie-gen3 11310000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    2.288533] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[    2.409931] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[    2.418112] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[    2.426289] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[    2.442723] mtk_eth (dummy): netif_napi_add_weight() called with weight 256
+[   10.623305] mxl862xx mdio-bus:10 mxl_lan5 (uninitialized): validation of usxgmii with support 00,00000000,00000000,00006000 and advertisement 00,00000000,00000000,00006000 failed: -EINVAL
+[   10.640043] mxl862xx mdio-bus:10 mxl_lan5 (uninitialized): failed to connect to PHY: -EINVAL
+[   10.648473] mxl862xx mdio-bus:10 mxl_lan5 (uninitialized): error -22 setting up PHY for tree 0, switch 0, port 12
+[   11.012030] gpio_button_hotplug: loading out-of-tree module taints kernel.
+[   11.021665] xhci-mtk 11190000.usb: supply vbus not found, using dummy regulator
+[   11.029067] xhci-mtk 11190000.usb: supply vusb33 not found, using dummy regulator
+[   11.037701] xhci-mtk 11200000.usb: supply vbus not found, using dummy regulator
+[   11.045064] xhci-mtk 11200000.usb: supply vusb33 not found, using dummy regulator
+Press the [f] key and hit [enter] to enter failsafe mode
+Press the [1], [2], [3] or [4] key and hit [enter] to select the debug level
+
+
+
+[   15.446517] block: unable to load configuration (fstab: Entry not found)
+[   15.453312] block: unable to load configuration (fstab: Entry not found)
+
+[   16.951988] F2FS-fs (fitrw): Found nat_bits in checkpoint
+
+[   16.979515] F2FS-fs (fitrw): Mounted with checkpoint version = 1666a753
+[   17.011368] block: unable to load configuration (fstab: Entry not found)
+[   17.018150] block: unable to load configuration (fstab: Entry not found)
+[   17.027647] overlayfs: null uuid detected in lower fs '/', falling back to xino=off,index=off,nfs_export=off.
+- generating board file -
+
+get_mac_binary: file  not found!
+get_mac_binary: file  not found!
+Cannot parse config file '/etc/fw_env.config': No such file or directory
+Failed to find NVMEM device
+
+Please press Enter to activate this console.
+login[1229]: root login on 'ttyS0'
+
+
+BusyBox v1.37.0 (2026-07-11 21:48:49 UTC) built-in shell (ash)
+
+  _______                     ________        __
+ |       |.-----.-----.-----.|  |  |  |.----.|  |_
+ |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+ |_______||   __|_____|__|__||________||__|  |____|
+          |__| W I R E L E S S   F R E E D O M
+ -----------------------------------------------------
+ OpenWrt 25.12-SNAPSHOT, r0-7c3e2b1 Dave's Guitar
+ -----------------------------------------------------
+
+ === WARNING! =====================================
+ There is no root password defined on this device!
+ Use the "passwd" command to set up a new password
+ in order to prevent unauthorized SSH logins.
+ --------------------------------------------------
+
+
+ OpenWrt recently switched to the "apk" package manager!
+
+ OPKG Command           APK Equivalent      Description
+ ------------------------------------------------------------------
+ opkg install <pkg>     apk add <pkg>       Install a package
+ opkg remove <pkg>      apk del <pkg>       Remove a package
+ opkg upgrade           apk upgrade         Upgrade all packages
+ opkg files <pkg>       apk info -L <pkg>   List package contents
+ opkg list-installed    apk info            List installed packages
+ opkg update            apk update          Update package lists
+ opkg search <pkg>      apk search <pkg>    Search for packages
+ ------------------------------------------------------------------
+
+For more information visit:
+https://openwrt.org/docs/guide-user/additional-software/opkg-to-apk-cheatsheet
+
+root@(none):~# df[J[Jdf -h
+Filesystem                Size      Used Available Use% Mounted on
+/dev/root                80.0M     80.0M         0 100% /rom
+tmpfs                     3.9G    232.0K      3.9G   0% /tmp
+/dev/fitrw                6.7G    181.1M      6.6G   3% /overlay
+overlayfs:/overlay        6.7G    181.1M      6.6G   3% /
+tmpfs                   512.0K         0    512.0K   0% /dev
+root@OpenWrt:~# dmes g| gre^C
+
+root@OpenWrt:~# dmesg | grep switching
+[    0.008391] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[   17.025909] mount_root: switching to f2fs overlay
+root@OpenWrt:~# cd /^C
+
+root@OpenWrt:~# cd roo^C
+
+root@OpenWrt:~# cd mod^C
+
+root@OpenWrt:~# ls -al
+drwxr-x---    3 root     root            30 Jul 11 21:48 [1;34m.[m
+drwxr-xr-x    1 root     root          3488 Jul 11 21:48 [1;34m..[m
+drwxrwxr-x    3 root     root            31 Jul 11 21:48 [1;34m.config[m
+root@OpenWrt:~# cd /
+root@OpenWrt:/# cd rooroot@OpenWrt:/# cd root/[J
+root@OpenWrt:~# ls -al
+drwxr-x---    3 root     root            30 Jul 11 21:48 [1;34m.[m
+drwxr-xr-x    1 root     root          3488 Jul 11 21:48 [1;34m..[m
+drwxrwxr-x    3 root     root            31 Jul 11 21:48 [1;34m.config[m
+root@OpenWrt:~# cd ^C
+
+root@OpenWrt:~# mkdir models
+root@OpenWrt:~# aa[Jxlroot@OpenWrt:~# axllm [J
+Usage:
+  axllm version                     Print build and git version information
+  axllm run <model_path> [options]    Run interactive chat mode
+  axllm serve <model_path> [options]  Run HTTP API server mode
+
+Arguments:
+  model_path    Path to model directory containing config.json and model files
+
+Serve options:
+  --port <port> Server port (default: 8000)
+  --server_timeout_ms <ms>  Request/queue timeout; overrides config.server_timeout_ms (default 300000)
+
+Embedding model config:
+  Set "is_embedding": true in config.json to enable /v1/embeddings.
+
+Model directory structure:
+  model_path/
+    ├── config.json          # Model configuration
+    ├── tokenizer.txt        # Tokenizer model
+    ├── *.axmodel            # AXera model files
+    └── post_config.json     # Post-processing config (optional)
+root@OpenWrt:~# axllm serve^C
+
+root@OpenWrt:~# ls -al
+drwxr-x---    1 root     root          3488 Jul 11 21:53 [1;34m.[m
+drwxr-xr-x    1 root     root          3488 Jul 11 21:48 [1;34m..[m
+drwxrwxr-x    3 root     root            31 Jul 11 21:48 [1;34m.config[m
+drwxr-xr-x    2 root     root          3488 Jul 11 21:53 [1;34mmodels[m
+root@OpenWrt:~# mkdir modesl[J[J^C
+
+root@OpenWrt:~# cd models
+root@OpenWrt:~/models# ls -al
+drwxr-xr-x    2 root     root          3488 Jul 11 21:53 [1;34m.[m
+drwxr-x---    1 root     root          3488 Jul 11 21:53 [1;34m..[m
+root@OpenWrt:~/models# cd ..
+root@OpenWrt:~# ls -al
+drwxr-x---    1 root     root          3488 Jul 11 21:53 [1;34m.[m
+drwxr-xr-x    1 root     root          3488 Jul 11 21:48 [1;34m..[m
+drwxrwxr-x    3 root     root            31 Jul 11 21:48 [1;34m.config[m
+drwxr-xr-x    3 root     root          3488 Jul 11 21:54 [1;34mmodels[m
+root@OpenWrt:~# cd models
+root@OpenWrt:~/models# ls -al
+drwxr-xr-x    3 root     root          3488 Jul 11 21:54 [1;34m.[m
+drwxr-x---    1 root     root          3488 Jul 11 21:53 [1;34m..[m
+drwxr-xr-x    2 root     root          3488 Jul 11 21:55 [1;34mQwen3-1.7B-GPTQ-INT4-16K[m
+root@OpenWrt:~/models# cd Qweroot@OpenWrt:~/models# cd Qwen3-1.7B-GPTQ-INT4-16K/[J
+root@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# ls -al
+drwxr-xr-x    2 root     root          3488 Jul 11 21:55 [1;34m.[m
+drwxr-xr-x    3 root     root          3488 Jul 11 21:54 [1;34m..[m
+-rw-r--r--    1 root     root          3468 Jul 11 21:54 [0;0m.gitattributes[m
+-rw-r--r--    1 root     root           586 Jul 11 21:54 [0;0mconfig.json[m
+-rw-r--r--    1 root     root     622329856 Jul 11 21:54 [0;0mmodel.embed_tokens.weight.bfloat16.bin[m
+-rw-r--r--    1 root     root           279 Jul 11 21:54 [0;0mpost_config.json[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:54 [0;0mqwen3_p256_l0_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:54 [0;0mqwen3_p256_l10_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:54 [0;0mqwen3_p256_l11_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l12_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l13_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l14_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l15_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l16_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l17_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l18_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l19_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l1_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l20_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l21_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l22_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l23_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l24_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l25_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l26_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l27_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l2_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l3_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l4_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l5_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l6_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l7_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l8_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l9_together.axmodel[m
+-rw-r--r--    1 root     root      84070400 Jul 11 21:55 [0;0mqwen3_post.axmodel[m
+root@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# cd .../.^C
+
+root@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# cd ../..
+root@OpenWrt:~# ls -al
+drwxr-x---    1 root     root          3488 Jul 11 21:53 [1;34m.[m
+drwxr-xr-x    1 root     root          3488 Jul 11 21:48 [1;34m..[m
+drwxrwxr-x    3 root     root            31 Jul 11 21:48 [1;34m.config[m
+drwxr-xr-x    3 root     root          3488 Jul 11 21:54 [1;34mmodels[m
+root@OpenWrt:~# echo $D
+
+root@OpenWrt:~# cd models
+root@OpenWrt:~/models# ls -al
+drwxr-xr-x    3 root     root          3488 Jul 11 21:54 [1;34m.[m
+drwxr-x---    1 root     root          3488 Jul 11 21:53 [1;34m..[m
+drwxr-xr-x    2 root     root          3488 Jul 11 21:55 [1;34mQwen3-1.7B-GPTQ-INT4-16K[m
+root@OpenWrt:~/models# cd Qroot@OpenWrt:~/models# cd Qwen3-1.7B-GPTQ-INT4-16K/[J
+root@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# ls -al
+drwxr-xr-x    2 root     root          3488 Jul 11 21:55 [1;34m.[m
+drwxr-xr-x    3 root     root          3488 Jul 11 21:54 [1;34m..[m
+-rw-r--r--    1 root     root          3468 Jul 11 21:54 [0;0m.gitattributes[m
+-rw-r--r--    1 root     root           586 Jul 11 21:54 [0;0mconfig.json[m
+-rw-r--r--    1 root     root     622329856 Jul 11 21:54 [0;0mmodel.embed_tokens.weight.bfloat16.bin[m
+-rw-r--r--    1 root     root           279 Jul 11 21:54 [0;0mpost_config.json[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:54 [0;0mqwen3_p256_l0_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:54 [0;0mqwen3_p256_l10_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:54 [0;0mqwen3_p256_l11_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l12_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l13_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l14_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l15_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l16_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l17_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l18_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l19_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l1_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l20_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l21_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l22_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l23_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l24_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l25_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l26_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l27_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l2_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l3_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l4_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l5_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l6_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l7_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l8_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l9_together.axmodel[m
+-rw-r--r--    1 root     root     339811919 Jul 11 21:55 [0;0mqwen3_post.axmodel[m
+-rw-r--r--    1 root     root       1611555 Jul 11 21:55 [0;0mqwen3_tokenizer.txt[m
+root@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# vim .[J[J[J[J[Ja[Jroot@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# ls -al[Jroot@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# cd Qwen3-1.7B-GPTQ-INT4-16K/[J^C
+
+root@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# axclroot@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# axcl-smi [J
++------------------------------------------------------------------------------------------------+
+| AXCL-SMI  V3.10.2                                                              Driver  V3.10.2 |
++-----------------------------------------+--------------+---------------------------------------+
+| Card  Name                     Firmware | Bus-Id       |                          Memory-Usage |
+| Fan   Temp                Pwr:Usage/Cap | CPU      NPU |                             CMM-Usage |
+|=========================================+==============+=======================================|
+|    0  AX8850                    V3.16.0 | 0002:01:00.0 |                150 MiB /      945 MiB |
+|   --   64C                      -- / -- | 1%        0% |                 18 MiB /    15232 MiB |
++-----------------------------------------+--------------+---------------------------------------+
+
++------------------------------------------------------------------------------------------------+
+| Processes:                                                                                     |
+| Card      PID  Process Name                                                   NPU Memory Usage |
+|================================================================================================|
+root@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# M=/root/models/Qwen3-1.7B-GPTQ-I
+NT4-16K
+root@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# AXLLM_DEVICES=0 axllm serve $M -
+-port 8000
+[32m21:57:33.714 INF load_from_json:697 | AXLLM_DEVICES override: using devices [0] (config "devices" ignored)
+[0m[32m21:57:33.714 INF run_server_mode:2324 | server request/queue timeout: 300000 ms (config.server_timeout_ms, overridable via --server_timeout_ms)
+[0m[32m21:57:33.720 INF Init:2700 | LLM init start
+[0m[32m21:57:34.176 INF run:30 | AXCLWorker start with devid 0
+[0mtokenizer_type = 1
+[33m  3% | [0m[0m#                               [0m[0m |   1 /  31 [0.46s<14.17s, 2.19 count/s] [0m[32mtokenizer init ok[0m[2026-07-11 21:57:35.995][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:35.998 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                  [33m  6% | [0m[0m##                              [0m[0m |   2 /  31 [1.95s<30.15s, 1.03 count/s] [0m[32minit 0 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:37.036][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:37.039 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m  9% | [0m[0m###                             [0m[0m |   3 /  31 [2.99s<30.85s, 1.01 count/s] [0m[32minit 1 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:38.084][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:38.087 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 12% | [0m[0m####                            [0m[0m |   4 /  31 [4.04s<31.27s, 0.99 count/s] [0m[32minit 2 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:39.134][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:39.137 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 16% | [0m[0m#####                           [0m[0m |   5 /  31 [5.10s<31.59s, 0.98 count/s] [0m[32minit 3 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:40.194][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:40.197 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 19% | [0m[0m######                          [0m[0m |   6 /  31 [6.15s<31.75s, 0.98 count/s] [0m[32minit 4 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:41.244][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:41.247 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 22% | [0m[0m#######                         [0m[0m |   7 /  31 [7.21s<31.91s, 0.97 count/s] [0m[32minit 5 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:42.304][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:42.307 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 25% | [0m[0m########                        [0m[0m |   8 /  31 [8.26s<31.99s, 0.97 count/s] [0m[32minit 6 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:43.346][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:43.349 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 29% | [0m[0m#########                       [0m[0m |   9 /  31 [9.30s<32.02s, 0.97 count/s] [0m[32minit 7 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:44.395][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:44.398 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 32% | [0m[0m##########                      [0m[0m |  10 /  31 [10.35s<32.07s, 0.97 count/s] [0m[32minit 8 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:45.444][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:45.447 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 35% | [0m[0m###########                     [0m[0m |  11 /  31 [11.40s<32.11s, 0.97 count/s] [0m[32minit 9 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:46.494][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:46.498 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 38% | [0m[0m############                    [0m[0m |  12 /  31 [12.45s<32.15s, 0.96 count/s] [0m[32minit 10 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:47.544][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:47.547 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 41% | [0m[0m#############                   [0m[0m |  13 /  31 [13.50s<32.19s, 0.96 count/s] [0m[32minit 11 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:48.594][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:48.598 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 45% | [0m[0m##############                  [0m[0m |  14 /  31 [14.55s<32.21s, 0.96 count/s] [0m[32minit 12 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:49.654][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:49.658 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 48% | [0m[0m###############                 [0m[0m |  15 /  31 [15.61s<32.25s, 0.96 count/s] [0m[32minit 13 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:50.704][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:50.708 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 51% | [0m[0m################                [0m[0m |  16 /  31 [16.66s<32.27s, 0.96 count/s] [0m[32minit 14 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:51.754][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:51.757 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 54% | [0m[0m#################               [0m[0m |  17 /  31 [17.71s<32.29s, 0.96 count/s] [0m[32minit 15 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:52.804][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:52.807 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 58% | [0m[0m##################              [0m[0m |  18 /  31 [18.76s<32.30s, 0.96 count/s] [0m[32minit 16 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:53.854][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:53.858 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 61% | [0m[0m###################             [0m[0m |  19 /  31 [19.81s<32.31s, 0.96 count/s] [0m[32minit 17 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:54.904][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:54.907 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 64% | [0m[0m####################            [0m[0m |  20 /  31 [20.86s<32.33s, 0.96 count/s] [0m[32minit 18 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:55.954][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:55.957 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 67% | [0m[0m#####################           [0m[0m |  21 /  31 [21.91s<32.34s, 0.96 count/s] [0m[32minit 19 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:57.004][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:57.007 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 70% | [0m[0m######################          [0m[0m |  22 /  31 [22.96s<32.35s, 0.96 count/s] [0m[32minit 20 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:58.054][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:58.057 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 74% | [0m[0m#######################         [0m[0m |  23 /  31 [24.01s<32.35s, 0.96 count/s] [0m[32minit 21 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:57:59.104][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:57:59.107 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 77% | [0m[0m########################        [0m[0m |  24 /  31 [25.06s<32.36s, 0.96 count/s] [0m[32minit 22 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:00.154][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:00.158 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 80% | [0m[0m#########################       [0m[0m |  25 /  31 [26.11s<32.37s, 0.96 count/s] [0m[32minit 23 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:01.204][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:01.208 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 83% | [0m[0m##########################      [0m[0m |  26 /  31 [27.16s<32.38s, 0.96 count/s] [0m[32minit 24 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:02.254][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:02.258 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 87% | [0m[0m###########################     [0m[0m |  27 /  31 [28.21s<32.38s, 0.96 count/s] [0m[32minit 25 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:03.304][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:03.308 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 90% | [0m[0m############################    [0m[0m |  28 /  31 [29.27s<32.40s, 0.96 count/s] [0m[32minit 26 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:04.374][5224][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:04.378 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 93% | [0m[0m#############################   [0m[0m |  29 /  31 [30.33s<32.42s, 0.96 count/s] [0m[32minit 27 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[31m21:58:04.816 ERR Init:2948 | init axmodel(/root/models/Qwen3-1.7B-GPTQ-INT4-16K/qwen3_p256_l0_together.axmodel) failed
+[0m[31m21:58:04.816 ERR run_server_mode:2503 | LLM.Init failed
+[0m                                                                                                                                  [32m21:58:05.256 INF CheckCmmBalance:2492 | [cmm-sentry] Deinit: CMM balanced (baseline 15213 MB, now 15213 MB)
+[0m[32m21:58:05.256 INF run:80 | AXCLWorker exit with devid 0
+[0mroot@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# AXLLM_DEVICES=0 axllm run $M
+[32m21:58:18.524 INF load_from_json:697 | AXLLM_DEVICES override: using devices [0] (config "devices" ignored)
+[0m[32m21:58:18.529 INF Init:2700 | LLM init start
+[0m[32m21:58:18.966 INF run:30 | AXCLWorker start with devid 0
+[0mtokenizer_type = 1
+[33m  3% | [0m[0m#                               [0m[0m |   1 /  31 [0.46s<14.20s, 2.18 count/s] [0m[32mtokenizer init ok[0m[2026-07-11 21:58:20.785][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:20.788 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                  [33m  6% | [0m[0m##                              [0m[0m |   2 /  31 [1.95s<30.18s, 1.03 count/s] [0m[32minit 0 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:21.834][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:21.837 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m  9% | [0m[0m###                             [0m[0m |   3 /  31 [3.00s<30.96s, 1.00 count/s] [0m[32minit 1 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:22.884][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:22.887 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 12% | [0m[0m####                            [0m[0m |   4 /  31 [4.05s<31.36s, 0.99 count/s] [0m[32minit 2 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:23.934][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:23.938 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 16% | [0m[0m#####                           [0m[0m |   5 /  31 [5.10s<31.60s, 0.98 count/s] [0m[32minit 3 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:24.984][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:24.987 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 19% | [0m[0m######                          [0m[0m |   6 /  31 [6.15s<31.75s, 0.98 count/s] [0m[32minit 4 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:26.034][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:26.037 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 22% | [0m[0m#######                         [0m[0m |   7 /  31 [7.20s<31.87s, 0.97 count/s] [0m[32minit 5 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:27.084][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:27.088 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 25% | [0m[0m########                        [0m[0m |   8 /  31 [8.25s<31.95s, 0.97 count/s] [0m[32minit 6 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:28.134][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:28.137 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 29% | [0m[0m#########                       [0m[0m |   9 /  31 [9.30s<32.02s, 0.97 count/s] [0m[32minit 7 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:29.184][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:29.187 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 32% | [0m[0m##########                      [0m[0m |  10 /  31 [10.35s<32.07s, 0.97 count/s] [0m[32minit 8 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:30.235][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:30.238 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 35% | [0m[0m###########                     [0m[0m |  11 /  31 [11.40s<32.12s, 0.97 count/s] [0m[32minit 9 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:31.284][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:31.287 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 38% | [0m[0m############                    [0m[0m |  12 /  31 [12.46s<32.18s, 0.96 count/s] [0m[32minit 10 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:32.344][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:32.347 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 41% | [0m[0m#############                   [0m[0m |  13 /  31 [13.51s<32.21s, 0.96 count/s] [0m[32minit 11 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:33.394][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:33.398 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 45% | [0m[0m##############                  [0m[0m |  14 /  31 [14.56s<32.23s, 0.96 count/s] [0m[32minit 12 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:34.444][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:34.447 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 48% | [0m[0m###############                 [0m[0m |  15 /  31 [15.61s<32.25s, 0.96 count/s] [0m[32minit 13 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:35.494][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:35.497 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 51% | [0m[0m################                [0m[0m |  16 /  31 [16.67s<32.29s, 0.96 count/s] [0m[32minit 14 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:36.554][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:36.557 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 54% | [0m[0m#################               [0m[0m |  17 /  31 [17.72s<32.31s, 0.96 count/s] [0m[32minit 15 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:37.604][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:37.607 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 58% | [0m[0m##################              [0m[0m |  18 /  31 [18.77s<32.32s, 0.96 count/s] [0m[32minit 16 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:38.654][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:38.657 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 61% | [0m[0m###################             [0m[0m |  19 /  31 [19.82s<32.33s, 0.96 count/s] [0m[32minit 17 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:39.704][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:39.707 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 64% | [0m[0m####################            [0m[0m |  20 /  31 [20.87s<32.34s, 0.96 count/s] [0m[32minit 18 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:40.754][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:40.758 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 67% | [0m[0m#####################           [0m[0m |  21 /  31 [21.92s<32.35s, 0.96 count/s] [0m[32minit 19 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:41.804][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:41.807 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 70% | [0m[0m######################          [0m[0m |  22 /  31 [22.97s<32.36s, 0.96 count/s] [0m[32minit 20 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:42.854][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:42.858 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 74% | [0m[0m#######################         [0m[0m |  23 /  31 [24.02s<32.37s, 0.96 count/s] [0m[32minit 21 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:43.904][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:43.907 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 77% | [0m[0m########################        [0m[0m |  24 /  31 [25.07s<32.38s, 0.96 count/s] [0m[32minit 22 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:44.954][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:44.957 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 80% | [0m[0m#########################       [0m[0m |  25 /  31 [26.12s<32.38s, 0.96 count/s] [0m[32minit 23 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:46.004][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:46.008 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 83% | [0m[0m##########################      [0m[0m |  26 /  31 [27.17s<32.39s, 0.96 count/s] [0m[32minit 24 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:47.054][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:47.058 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 87% | [0m[0m###########################     [0m[0m |  27 /  31 [28.22s<32.40s, 0.96 count/s] [0m[32minit 25 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:48.104][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:48.107 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 90% | [0m[0m############################    [0m[0m |  28 /  31 [29.27s<32.40s, 0.96 count/s] [0m[32minit 26 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[2026-07-11 21:58:49.164][5588][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:58:49.167 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                  [33m 93% | [0m[0m#############################   [0m[0m |  29 /  31 [30.33s<32.42s, 0.96 count/s] [0m[32minit 27 axmodel ok,devid(0) remain_cmm(15213 MB)[0m[31m21:58:49.606 ERR Init:2948 | init axmodel(/root/models/Qwen3-1.7B-GPTQ-INT4-16K/qwen3_p256_l0_together.axmodel) failed
+[0m[31m21:58:49.606 ERR run_interactive_mode:1066 | LLM.Init failed
+[0m                                                                                                                                  [32m21:58:50.046 INF CheckCmmBalance:2492 | [cmm-sentry] Deinit: CMM balanced (baseline 15213 MB, now 15213 MB)
+[0m[32m21:58:50.046 INF run:80 | AXCLWorker exit with devid 0
+[0mroot@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# axcl-smi
++------------------------------------------------------------------------------------------------+
+| AXCL-SMI  V3.10.2                                                              Driver  V3.10.2 |
++-----------------------------------------+--------------+---------------------------------------+
+| Card  Name                     Firmware | Bus-Id       |                          Memory-Usage |
+| Fan   Temp                Pwr:Usage/Cap | CPU      NPU |                             CMM-Usage |
+|=========================================+==============+=======================================|
+|    0  AX8850                    V3.16.0 | 0002:01:00.0 |                153 MiB /      945 MiB |
+|   --   64C                      -- / -- | 2%        0% |                 18 MiB /    15232 MiB |
++-----------------------------------------+--------------+---------------------------------------+
+
++------------------------------------------------------------------------------------------------+
+| Processes:                                                                                     |
+| Card      PID  Process Name                                                   NPU Memory Usage |
+|================================================================================================|
+root@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# cp /lib/firmware/axcl/ax650_card
+.pac /root/ax650_card.pac.v3.16
+root@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# ls -al
+drwxr-xr-x    2 root     root          3488 Jul 11 21:55 [1;34m.[m
+drwxr-xr-x    3 root     root          3488 Jul 11 21:54 [1;34m..[m
+-rw-r--r--    1 root     root          3468 Jul 11 21:54 [0;0m.gitattributes[m
+-rw-r--r--    1 root     root           586 Jul 11 21:54 [0;0mconfig.json[m
+-rw-r--r--    1 root     root     622329856 Jul 11 21:54 [0;0mmodel.embed_tokens.weight.bfloat16.bin[m
+-rw-r--r--    1 root     root           279 Jul 11 21:54 [0;0mpost_config.json[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:54 [0;0mqwen3_p256_l0_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:54 [0;0mqwen3_p256_l10_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:54 [0;0mqwen3_p256_l11_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l12_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l13_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l14_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l15_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l16_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l17_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l18_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l19_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l1_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l20_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l21_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l22_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l23_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l24_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l25_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l26_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l27_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l2_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l3_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l4_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l5_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l6_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l7_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l8_together.axmodel[m
+-rw-r--r--    1 root     root      53662484 Jul 11 21:55 [0;0mqwen3_p256_l9_together.axmodel[m
+-rw-r--r--    1 root     root     339811919 Jul 11 21:55 [0;0mqwen3_post.axmodel[m
+-rw-r--r--    1 root     root       1611555 Jul 11 21:55 [0;0mqwen3_tokenizer.txt[m
+root@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# cd /lib/firoot@OpenWrt:~/models/Qwen3-1.7B-GPTQ-INT4-16K# cd /lib/firmware/[Jaxcl
+root@OpenWrt:/lib/firmware/axcl# ls -al
+drwxr-xr-x    1 root     root          3488 Jul 11 22:02 [1;34m.[m
+drwxr-xr-x    1 root     root          3488 Jul 11 22:02 [1;34m..[m
+-rw-r--r--    1 root     root     155799600 Jul 11 22:02 [0;0max650_card.pac[m
+root@OpenWrt:/lib/firmware/axcl# root@OpenWrt:/lib/firmware/axcl# ls -al[Jroot@OpenWrt:/lib/firmware/axcl# cd /lib/firmware/axcl[Jroot@OpenWrt:/lib/firmware/axcl# ls -al[Jroot@OpenWrt:/lib/firmware/axcl# cp /lib/firmware/axcl/ax650_card.pac /root/ax65
+0_card.pac.v3.16[J^C
+
+root@OpenWrt:/lib/firmware/axcl# cd /^C
+
+root@OpenWrt:/lib/firmware/axcl# cd /root
+root@OpenWrt:~# ls -al
+drwxr-x---    1 root     root          3488 Jul 11 22:01 [1;34m.[m
+drwxr-xr-x    1 root     root          3488 Jul 11 21:48 [1;34m..[m
+drwxrwxr-x    3 root     root            31 Jul 11 21:48 [1;34m.config[m
+-rw-r--r--    1 root     root     155801293 Jul 11 22:01 [0;0max650_card.pac.v3.16[m
+drwxr-xr-x    3 root     root          3488 Jul 11 21:54 [1;34mmodels[m
+root@OpenWrt:~# sync
+root@OpenWrt:~# reboot
+root@OpenWrt:~# [  853.028918] mxl862xx mdio-bus:10: mxl862xx_port_vlan_del: Port:8 VLAN:1 not found (ingress)
+[  857.876946] reboot: Restarting system
+PA�
+F0: 102B 0000
+FA: 1042 0000
+FA: 1042 0000 [0200]
+F9: 1041 0000
+F3: 0000 0000 [0200]
+V0: 0000 0000 [0001]
+00: 0000 0000
+BP: 0600 0041 [0000]
+G0: 1190 0000
+EC: 0000 0000 [2000]
+MK: 0000 0000 [0000]
+T0: 0000 00F5 [0101]
+Jump to BL
+
+NOTICE:  BL2: v2.15.0(release):3f2a91c07
+NOTICE:  BL2: Built : 16:52:14, Jul  7 2026
+NOTICE:  WDT: [40000000] Software reset (reboot)
+NOTICE:  CPU: MT7988
+NOTICE:  EMI: DDR4 4BG mode
+NOTICE:  EMI: Using DDR comb settings
+NOTICE:  User's DDR ODT Settings:
+NOTICE:  DDR3 RTT_NOM Refer FW: YES, RTT_RW Refer FW: YES
+NOTICE:  EMI: complex R/W mem test passed
+NOTICE:  DRAM: 8192MB
+NOTICE:  LVTS: Enable thermal HW reset
+NOTICE:  GPTDBG: read lba=0 size=512 bytes_read=512
+NOTICE:  GPTDBG: MBR entry@446 type=0xee  bootsig@510=55 aa (want ee / 55 aa)
+NOTICE:  GPTDBG: 0000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+NOTICE:  GPTDBG: 0010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+NOTICE:  GPTDBG: MBR ok, type=0xee first_lba=1 sectors=0xe8ffff
+NOTICE:  GPTDBG: GPT hdr ok @off=512 crc=0x5ca9fa31 list_num=128 part_size=128 part_lba=2 part_crc=0x523127f8
+NOTICE:  GPTDBG: GPT array CRC ok 0x523127f8, 4 valid entries
+NOTICE:  Located partition 'fip' at 0x900000, size 0x200000
+NOTICE:  BL2: Booting BL31
+NOTICE:  BL31: v2.15.0(release):3f2a91c07-dirty
+NOTICE:  BL31: Built : 17:11:36, Jul  7 2026
+
+
+U-Boot 2026.07-g5d1e8a04b2c6 (Jul 21 2026 - 09:15:02 +0800)
+
+CPU:   MediaTek MT7988
+Model: mt7988-rfb
+       (mediatek,mt7988-emmc-rfb)
+DRAM:  8 GiB
+Core:  55 devices, 16 uclasses, devicetree: separate
+MMC:   mmc@11230000: 0
+Loading Environment from MMC...Reading from MMC(0)... Loading Environment from MMC... OK
+In:    serial@11000000
+Out:   serial@11000000
+Err:   serial@11000000
+Net:   MediaTek MT7988 built-in switch
+eth0: ethernet@15110100Firmware loaded, date 2024/10/30, ver 10.0.0
+, eth1: ethernet@15110200ethernet@15110300 loading firmware version 'v5.6.9 Mediatek Mediatek 23B 100522 05:37:14'
+ethernet@15110300 crc mismatch: calculated 0x8830 phy 0x0000
+, eth2: ethernet@15110300
+[?25l[2J[1;1H[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER to select, ESC to quit[0K[19;1H[2K[4;7H[7m1. Startup system (Default)[0m[5;7H2. Upgrade firmware[6;7H3. Upgrade ATF BL2[7;7H4. Upgrade ATF FIP[8;7H5.   Upgrade ATF BL31 only[9;7H6.   Upgrade bootloader only[10;7H7. Upgrade partition table[11;7H8. Upgrade single image[12;7H9. Load image[13;7Ha. Start Web failsafe[14;7Hb. Change boot configuration[15;7H0. Exit[17;3HHit any key to stop autoboot: 4 [17;1H[2K[?25h[2J[1;1HReading UDA from 0xb00000 to 0x50000000, size 0x200 ... OK
+Reading UDA from 0xb00200 to 0x50000200, size 0x4e00 ... OK
+Reading UDA from 0xb05000 to 0x50005000, size 0x5701000 ... OK
+bootconf: config-1#mt7988a-rfb-emmc#mt7988a-rfb-eth1-i2p5g-phy#mt7988a-rfb-eth2-mxl86252-aqr#mt7988a-rfb-4pcie#mt7988a-rfb-m2-mkey
+## Loading kernel (any) from FIT Image at 50000000 ...
+   Using 'config-1' configuration
+   Trying 'kernel-1' kernel subimage
+     Description:  ARM64 OpenWrt Linux-6.12.94
+     Type:         Kernel Image
+     Compression:  gzip compressed
+     Data Start:   0x50005000
+     Data Size:    7392056 Bytes = 7 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x46000000
+     Entry Point:  0x46000000
+     Hash algo:    crc32
+     Hash value:   6f0a6f51
+     Hash algo:    sha1
+     Hash value:   436de00de2470b1536aa98c45466e00f792d1277
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'config-1' configuration
+   Trying 'fdt-1' fdt subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb device tree blob
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x50712000
+     Data Size:    49265 Bytes = 48.1 KiB
+     Architecture: AArch64
+     Load Address: 0x45f00000
+     Hash algo:    crc32
+     Hash value:   526cf0a8
+     Hash algo:    sha1
+     Hash value:   283ae91e587be5524e1fec099d6f9c28991eebac
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+   Loading fdt from 0x50712000 to 0x45f00000
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'mt7988a-rfb-emmc' configuration
+   Trying 'fdt-mt7988a-rfb-emmc' fdt subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb device tree overlay mt7988a-rfb-emmc
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x5071f000
+     Data Size:    1776 Bytes = 1.7 KiB
+     Architecture: AArch64
+     Hash algo:    crc32
+     Hash value:   f668f737
+     Hash algo:    sha1
+     Hash value:   f42507edf650d4478373a21f717f29d0f0797464
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'mt7988a-rfb-eth1-i2p5g-phy' configuration
+   Trying 'fdt-mt7988a-rfb-eth1-i2p5g-phy' fdt subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb device tree overlay mt7988a-rfb-eth1-i2p5g-phy
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x5072c000
+     Data Size:    775 Bytes = 775 Bytes
+     Architecture: AArch64
+     Hash algo:    crc32
+     Hash value:   685be550
+     Hash algo:    sha1
+     Hash value:   e6874dcb4c391fa735f06b615beca0b47edc51d2
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'mt7988a-rfb-eth2-mxl86252-aqr' configuration
+   Trying 'fdt-mt7988a-rfb-eth2-mxl86252-aqr' fdt subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb device tree overlay mt7988a-rfb-eth2-mxl86252-aqr
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x5073b000
+     Data Size:    3839 Bytes = 3.7 KiB
+     Architecture: AArch64
+     Hash algo:    crc32
+     Hash value:   4989004f
+     Hash algo:    sha1
+     Hash value:   254922e2088c9d5e0ed06d5bacd61e1f68039c30
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'mt7988a-rfb-4pcie' configuration
+   Trying 'fdt-mt7988a-rfb-4pcie' fdt subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb device tree overlay mt7988a-rfb-4pcie
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x5073e000
+     Data Size:    413 Bytes = 413 Bytes
+     Architecture: AArch64
+     Hash algo:    crc32
+     Hash value:   0e578fe2
+     Hash algo:    sha1
+     Hash value:   20f67f1acd7b04dba10042601be7f7154c0de812
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+## Loading fdt (any) from FIT Image at 50000000 ...
+   Using 'mt7988a-rfb-m2-mkey' configuration
+   Trying 'fdt-mt7988a-rfb-m2-mkey' fdt subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb device tree overlay mt7988a-rfb-m2-mkey
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x50740000
+     Data Size:    818 Bytes = 818 Bytes
+     Architecture: AArch64
+     Hash algo:    crc32
+     Hash value:   7eb9b0a6
+     Hash algo:    sha1
+     Hash value:   ebd2163f1d6ae47f5c737e73340d8ccff4fe29bf
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+   Booting using the fdt blob at 0xffb10b10
+Working FDT set to ffb10b10
+## Loading loadables (any) from FIT Image at 50000000 ...
+   Trying 'rootfs-1' loadables subimage
+     Description:  ARM64 OpenWrt mediatek_mt7988a-rfb rootfs
+     Type:         Filesystem Image
+     Compression:  uncompressed
+     Data Start:   0x50745000
+     Data Size:    83628032 Bytes = 79.8 MiB
+     Hash algo:    crc32
+     Hash value:   87ba4478
+     Hash algo:    sha1
+     Hash value:   a75ca44b66ec099d2d84a858991e1b300abc52f4
+   Verifying Hash Integrity ... crc32+ sha1+ OK
+   Uncompressing Kernel Image to 46000000
+   Loading Device Tree to 00000000fe7eb000, end 00000000fe7fa0ed ... OK
+Working FDT set to fe7eb000
+set /chosen/rootdisk to bootrom media: rootdisk-emmc (phandle 0x000000bb)
+FIT part for fitblk set to 'production'
+
+Starting kernel ...
+
+[    0.000000] Linux version 6.12.94 (builder@buildhost) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.3.0 r0-7c3e2b1) 14.3.0, GNU ld (GNU Binutils) 2.44) #0 SMP Sat Jul 11 21:48:49 2026
+[    0.000000] Kernel command line: console=ttyS0,115200n1 loglevel=6 			    earlycon=uart8250,mmio32,0x11000000 			    pci=pcie_bus_perf ubi.block=0,firmware root=/dev/fit0 			    rootwait
+[    0.000000] random: crng init done
+[    0.000746] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.023660] SCSI subsystem initialized
+[    0.065191] mtk-xsphy soc:xs-phy@11e10000: failed to get ref_clk(id-1)
+[    0.072626] /soc/pcie@11290000: Failed to get clk index: 0 ret: -517
+[    0.079078] mtk-pcie-gen3 11290000.pcie: failed to get clocks
+[    0.084994] /soc/pcie@11300000: Failed to get clk index: 0 ret: -517
+[    0.091435] mtk-pcie-gen3 11300000.pcie: failed to get clocks
+[    0.097367] /soc/pcie@11310000: Failed to get clk index: 0 ret: -517
+[    0.103805] mtk-pcie-gen3 11310000.pcie: failed to get clocks
+[    0.140613] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[    0.353341] mtk-pcie-gen3 11280000.pcie: failed to get max link width
+[    0.408913] GPT:Primary header LBA != Alt. header alternate_lba
+[    0.414828] GPT:1 != 15269887
+[    0.417785] GPT: Use GNU Parted to correct GPT errors.
+[    0.678521] mtk-pcie-gen3 11280000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    0.687323] mtk-pcie-gen3 11280000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    0.696428] mtk-pcie-gen3 11290000.pcie: failed to get max link width
+[    1.011355] mtk-pcie-gen3 11300000.pcie: failed to get max link width
+[    1.948524] mtk-pcie-gen3 11300000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    1.957334] mtk-pcie-gen3 11300000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    1.966419] mtk-pcie-gen3 11310000.pcie: failed to get max link width
+[    2.288511] mtk-pcie-gen3 11310000.pcie: PCIe link down, current LTSSM state: detect.quiet (0x1)
+[    2.297288] mtk-pcie-gen3 11310000.pcie: probe with driver mtk-pcie-gen3 failed with error -110
+[    2.308585] mt7530-mmio 15020000.switch: Failed to register DSA switch: -517
+[    2.429962] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[    2.438144] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[    2.446321] mtk_soc_eth 15100000.ethernet: generated random MAC address 02:00:00:00:00:01
+[    2.462751] mtk_eth (dummy): netif_napi_add_weight() called with weight 256
+[   10.623411] mxl862xx mdio-bus:10 mxl_lan5 (uninitialized): validation of usxgmii with support 00,00000000,00000000,00006000 and advertisement 00,00000000,00000000,00006000 failed: -EINVAL
+[   10.640145] mxl862xx mdio-bus:10 mxl_lan5 (uninitialized): failed to connect to PHY: -EINVAL
+[   10.648575] mxl862xx mdio-bus:10 mxl_lan5 (uninitialized): error -22 setting up PHY for tree 0, switch 0, port 12
+[   11.011867] gpio_button_hotplug: loading out-of-tree module taints kernel.
+[   11.021509] xhci-mtk 11190000.usb: supply vbus not found, using dummy regulator
+[   11.028906] xhci-mtk 11190000.usb: supply vusb33 not found, using dummy regulator
+[   11.037515] xhci-mtk 11200000.usb: supply vbus not found, using dummy regulator
+[   11.044888] xhci-mtk 11200000.usb: supply vusb33 not found, using dummy regulator
+Press the [f] key and hit [enter] to enter failsafe mode
+Press the [1], [2], [3] or [4] key and hit [enter] to select the debug level
+[   15.439717] block: unable to load configuration (fstab: Entry not found)
+[   15.446489] block: unable to load configuration (fstab: Entry not found)
+[   15.493699] F2FS-fs (fitrw): Mounted with checkpoint version = 1666a76c
+[   15.536594] overlayfs: null uuid detected in lower fs '/', falling back to xino=off,index=off,nfs_export=off.
+Please press Enter to activate this console.
+
+
+
+BusyBox v1.37.0 (2026-07-11 21:48:49 UTC) built-in shell (ash)
+
+  _______                     ________        __
+ |       |.-----.-----.-----.|  |  |  |.----.|  |_
+ |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+ |_______||   __|_____|__|__||________||__|  |____|
+          |__| W I R E L E S S   F R E E D O M
+ -----------------------------------------------------
+ OpenWrt 25.12-SNAPSHOT, r0-7c3e2b1 Dave's Guitar
+ -----------------------------------------------------
+
+ === WARNING! =====================================
+ There is no root password defined on this device!
+ Use the "passwd" command to set up a new password
+ in order to prevent unauthorized SSH logins.
+ --------------------------------------------------
+
+
+ OpenWrt recently switched to the "apk" package manager!
+
+ OPKG Command           APK Equivalent      Description
+ ------------------------------------------------------------------
+ opkg install <pkg>     apk add <pkg>       Install a package
+ opkg remove <pkg>      apk del <pkg>       Remove a package
+ opkg upgrade           apk upgrade         Upgrade all packages
+ opkg files <pkg>       apk info -L <pkg>   List package contents
+ opkg list-installed    apk info            List installed packages
+ opkg update            apk update          Update package lists
+ opkg search <pkg>      apk search <pkg>    Search for packages
+ ------------------------------------------------------------------
+
+For more information visit:
+https://openwrt.org/docs/guide-user/additional-software/opkg-to-apk-cheatsheet
+
+root@OpenWrt:~# 
+root@OpenWrt:~# 
+root@OpenWrt:~# axcl-smi
++------------------------------------------------------------------------------------------------+
+| AXCL-SMI  V3.10.2                                                              Driver  V3.10.2 |
++-----------------------------------------+--------------+---------------------------------------+
+| Card  Name                     Firmware | Bus-Id       |                          Memory-Usage |
+| Fan   Temp                Pwr:Usage/Cap | CPU      NPU |                             CMM-Usage |
+|=========================================+==============+=======================================|
+|    0  AX8850                    V3.10.2 | 0002:01:00.0 |                148 MiB /      945 MiB |
+|   --   64C                      -- / -- | 1%        0% |                 18 MiB /     7040 MiB |
++-----------------------------------------+--------------+---------------------------------------+
+
++------------------------------------------------------------------------------------------------+
+| Processes:                                                                                     |
+| Card      PID  Process Name                                                   NPU Memory Usage |
+|================================================================================================|
+root@OpenWrt:~# AXLLM_DEVICES=0 axllm serve /root/models/Qwen3-1.7B-GPTQ-INT4-16
+K --port 8000
+[32m21:49:15.924 INF load_from_json:697 | AXLLM_DEVICES override: using devices [0] (config "devices" ignored)
+[0m[32m21:49:15.924 INF run_server_mode:2324 | server request/queue timeout: 300000 ms (config.server_timeout_ms, overridable via --server_timeout_ms)
+[0m[32m21:49:15.929 INF Init:2700 | LLM init start
+[0m[32m21:49:16.381 INF run:30 | AXCLWorker start with devid 0
+[0mtokenizer_type = 1
+[33m  3% | [0m[0m#                               [0m[0m |   1 /  31 [0.46s<14.23s, 2.18 count/s] [0m[32mtokenizer init ok[0m[2026-07-11 21:49:18.375][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:18.378 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                  [33m  6% | [0m[0m##                              [0m[0m |   2 /  31 [2.12s<32.81s, 0.94 count/s] [0m[32minit 0 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:19.584][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:19.588 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                               [33m  9% | [0m[0m###                             [0m[0m |   3 /  31 [3.33s<34.37s, 0.90 count/s] [0m[32minit 1 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:20.791][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:20.794 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                               [33m 12% | [0m[0m####                            [0m[0m |   4 /  31 [4.54s<35.15s, 0.88 count/s] [0m[32minit 2 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:22.006][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:22.009 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                               [33m 16% | [0m[0m#####                           [0m[0m |   5 /  31 [5.76s<35.69s, 0.87 count/s] [0m[32minit 3 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:23.214][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:23.217 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                               [33m 19% | [0m[0m######                          [0m[0m |   6 /  31 [6.96s<35.94s, 0.86 count/s] [0m[32minit 4 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:24.429][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:24.433 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                               [33m 22% | [0m[0m#######                         [0m[0m |   7 /  31 [8.18s<36.21s, 0.86 count/s] [0m[32minit 5 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:25.647][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:25.650 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                               [33m 25% | [0m[0m########                        [0m[0m |   8 /  31 [9.40s<36.41s, 0.85 count/s] [0m[32minit 6 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:26.874][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:26.877 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                               [33m 29% | [0m[0m#########                       [0m[0m |   9 /  31 [10.62s<36.57s, 0.85 count/s] [0m[32minit 7 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:28.092][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:28.095 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 32% | [0m[0m##########                      [0m[0m |  10 /  31 [11.84s<36.69s, 0.84 count/s] [0m[32minit 8 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:29.297][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:29.301 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 35% | [0m[0m###########                     [0m[0m |  11 /  31 [13.05s<36.77s, 0.84 count/s] [0m[32minit 9 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:30.509][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:30.513 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                [33m 38% | [0m[0m############                    [0m[0m |  12 /  31 [14.26s<36.83s, 0.84 count/s] [0m[32minit 10 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:31.728][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:31.731 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 41% | [0m[0m#############                   [0m[0m |  13 /  31 [15.48s<36.91s, 0.84 count/s] [0m[32minit 11 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:32.950][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:32.953 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 45% | [0m[0m##############                  [0m[0m |  14 /  31 [16.70s<36.97s, 0.84 count/s] [0m[32minit 12 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:34.172][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:34.175 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 48% | [0m[0m###############                 [0m[0m |  15 /  31 [17.92s<37.03s, 0.84 count/s] [0m[32minit 13 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:35.376][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:35.379 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 51% | [0m[0m################                [0m[0m |  16 /  31 [19.14s<37.08s, 0.84 count/s] [0m[32minit 14 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:36.601][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:36.604 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 54% | [0m[0m#################               [0m[0m |  17 /  31 [20.35s<37.10s, 0.84 count/s] [0m[32minit 15 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:37.815][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:37.818 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 58% | [0m[0m##################              [0m[0m |  18 /  31 [21.56s<37.12s, 0.84 count/s] [0m[32minit 16 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:39.035][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:39.039 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 61% | [0m[0m###################             [0m[0m |  19 /  31 [22.79s<37.18s, 0.83 count/s] [0m[32minit 17 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:40.241][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:40.244 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 64% | [0m[0m####################            [0m[0m |  20 /  31 [23.99s<37.18s, 0.83 count/s] [0m[32minit 18 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:41.453][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:41.456 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 67% | [0m[0m#####################           [0m[0m |  21 /  31 [25.20s<37.19s, 0.83 count/s] [0m[32minit 19 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:42.662][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:42.665 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 70% | [0m[0m######################          [0m[0m |  22 /  31 [26.41s<37.22s, 0.83 count/s] [0m[32minit 20 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:43.878][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:43.881 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 74% | [0m[0m#######################         [0m[0m |  23 /  31 [27.63s<37.24s, 0.83 count/s] [0m[32minit 21 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:45.085][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:45.088 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 77% | [0m[0m########################        [0m[0m |  24 /  31 [28.83s<37.23s, 0.83 count/s] [0m[32minit 22 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:46.284][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:46.287 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 80% | [0m[0m#########################       [0m[0m |  25 /  31 [30.03s<37.23s, 0.83 count/s] [0m[32minit 23 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:47.500][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:47.503 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 83% | [0m[0m##########################      [0m[0m |  26 /  31 [31.25s<37.25s, 0.83 count/s] [0m[32minit 24 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:48.712][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:48.715 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 87% | [0m[0m###########################     [0m[0m |  27 /  31 [32.46s<37.26s, 0.83 count/s] [0m[32minit 25 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:49.930][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:49.933 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 90% | [0m[0m############################    [0m[0m |  28 /  31 [33.68s<37.28s, 0.83 count/s] [0m[32minit 26 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[2026-07-11 21:49:51.146][4964][E][engine][invoke][97]: Decode api(4) response failed.
+[31m21:49:51.149 ERR init:493 | AX_ENGINE_CreateHandle
+[0m                                                                                                                                 [33m 93% | [0m[0m#############################   [0m[0m |  29 /  31 [34.90s<37.30s, 0.83 count/s] [0m[32minit 27 axmodel ok,devid(0) remain_cmm(7021 MB)[0m[31m21:49:51.591 ERR Init:2948 | init axmodel(/root/models/Qwen3-1.7B-GPTQ-INT4-16K/qwen3_p256_l0_together.axmodel) failed
+[0m[31m21:49:51.591 ERR run_server_mode:2503 | LLM.Init failed
+[0m                                                                                                                                 [32m21:49:52.031 INF CheckCmmBalance:2492 | [cmm-sentry] Deinit: CMM balanced (baseline 7021 MB, now 7021 MB)
+[0m[32m21:49:52.031 INF run:80 | AXCLWorker exit with devid 0
+[0mroot@OpenWrt:~# 

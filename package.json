@@ -1,0 +1,20 @@
+{
+  "name": "board-mcp",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "node --test \"packages/*/test/*.test.ts\"",
+    "typecheck": "tsc -p packages/core/tsconfig.test.json && tsc -p packages/server/tsconfig.test.json && tsc -p packages/drivers/tsconfig.test.json && tsc -p packages/mcpd/tsconfig.test.json",
+    "build": "tsc -b packages/core packages/server packages/drivers packages/mcpd"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
