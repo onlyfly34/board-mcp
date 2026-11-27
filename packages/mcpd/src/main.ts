@@ -6,7 +6,7 @@ import { parseArgs } from "node:util";
 import { SerialPort } from "serialport";
 import { loadConfig, ConfigError } from "./config.ts";
 import { startDaemon, serveHttp, serveStdio, VERSION } from "./daemon.ts";
-import type { PortLike } from "./bridge.ts";
+import type { PortLike, PortOpts } from "./bridge.ts";
 
 const log = (m: string) => process.stderr.write(`${new Date().toISOString().slice(11, 19)} ${m}\n`);
 
@@ -49,7 +49,21 @@ const wantHttp = values.http || (!values.stdio && !!cfg.http);
 const wantStdio = values.stdio || (!values.http && !cfg.http);
 if (wantHttp && !cfg.http) { log('config: --http needs an "http:" section'); process.exit(2); }
 
-const factory = (path: string, baud: number) => new SerialPort({ path, baudRate: baud, autoOpen: false }) as unknown as PortLike;
+const factory = (path: string, baud: number, opts: PortOpts = {}): PortLike => {
+  if (opts.openBaud === undefined || opts.openBaud === baud) return new SerialPort({ path, baudRate: baud, autoOpen: false }) as unknown as PortLike;
+  // Quirk mode (open_baud): open at a rate the driver accepts, then switch.
+  // A failed switch is logged, not fatal: the driver may still apply the rate.
+  const sp = new SerialPort({ path, baudRate: opts.openBaud, autoOpen: false });
+  const open = sp.open.bind(sp);
+  (sp as any).open = (cb: (err: Error | null) => void) => open((err) => {
+    if (err) return cb(err);
+    sp.update({ baudRate: baud }, (e) => {
+      if (e) opts.log?.(`switch ${opts.openBaud}->${baud} baud reported "${e.message}" (open_baud quirk: continuing)`);
+      cb(null);
+    });
+  });
+  return sp as unknown as PortLike;
+};
 const d = startDaemon(cfg, factory, log);
 log(`${VERSION}: ${cfg.boards.map((b) => `${b.name}=${b.port}${b.power ? ` (power ${b.power.pdu}/${b.power.outlet})` : ""}`).join(", ")}`);
 if (wantHttp) serveHttp(d, cfg.http!, log);

@@ -165,7 +165,15 @@ boards:
     mirror_port: 4456
     prompt: "boot>"                      # vendor U-Boot prompt, besides "=>" and "MT7988>"
     power: { pdu: bench, outlet: outlet1 }
+  rfb:
+    port: COM14
+    open_baud: 9600                      # driver quirk, see below
 ```
+
+- `open_baud`: open the port at this rate, then switch to `baud`, and only log
+  a driver error on the switch. Some clone CH340s on the WCH Windows driver fail
+  SET_BAUD_RATE for 115200 and up (error 31) although the rate is applied;
+  serialport would otherwise refuse to open the port.
 
 - The PDU must be on the same LAN as this PC.
 - Outside a browser no CORS allow-list is needed.

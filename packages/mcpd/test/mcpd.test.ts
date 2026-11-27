@@ -184,6 +184,16 @@ test("config: per-board prompt and pace", () => {
   assert.throws(() => loadConfig(join(dir, "pp-bad.yaml"), {}), /tx_char_delay_ms must be 0-100/);
 });
 
+test("config: open_baud is optional and validated", () => {
+  writeFileSync(join(dir, "ob.yaml"), "boards:\n  b1: { port: COM4 }\n  b2: { port: COM14, open_baud: 57600 }\n");
+  const c = loadConfig(join(dir, "ob.yaml"), {});
+  assert.equal(c.boards[0].openBaud, undefined);
+  assert.equal(c.boards[1].openBaud, 57600);
+  assert.equal(c.boards[1].baud, 115200);
+  writeFileSync(join(dir, "ob-bad.yaml"), "boards:\n  b1: { port: COM4, open_baud: fast }\n");
+  assert.throws(() => loadConfig(join(dir, "ob-bad.yaml"), {}), /open_baud must be a baud rate/);
+});
+
 test("telnet filter: decided at connect; raw stays byte-exact, telnet Ctrl+C (IAC IP) becomes 0x03", () => {
   const raw = new TelnetFilter();
   assert.deepEqual([...raw.push(Buffer.from([0x03, 0xff, 0x00, 0x0d, 0x00]))], [0x03, 0xff, 0x00, 0x0d, 0x00]);

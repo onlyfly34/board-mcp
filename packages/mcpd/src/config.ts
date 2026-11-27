@@ -25,6 +25,9 @@ export type BoardConfig = {
   /// Extra literal U-Boot prompt (e.g. "boot>") besides "=>" and "MT7988>".
   ubootPrompt?: string;
   power?: { pdu: string; outlet: string };
+  /// Open the port at this baud, then switch to `baud`, tolerating a driver
+  /// error on the switch (clone CH340s reject SET_BAUD_RATE >= 115200 but apply it).
+  openBaud?: number;
 };
 
 export type Config = {
@@ -96,7 +99,12 @@ export function loadConfig(path: string, env: NodeJS.ProcessEnv = process.env): 
       if (!Number.isInteger(paceMs) || paceMs < 0 || paceMs > 100) fail(`boards.${name}.tx_char_delay_ms must be 0-100`);
     }
     if (b.prompt !== undefined && (typeof b.prompt !== "string" || !b.prompt.trim())) fail(`boards.${name}.prompt must be a non-empty string`);
-    boards.push({ name, port: b.port, baud: Number(b.baud ?? 115200), mirrorPort, paceMs, ubootPrompt: b.prompt, power });
+    let openBaud: number | undefined;
+    if (b.open_baud !== undefined) {
+      openBaud = Number(b.open_baud);
+      if (!Number.isInteger(openBaud) || openBaud < 300 || openBaud > 4_000_000) fail(`boards.${name}.open_baud must be a baud rate`);
+    }
+    boards.push({ name, port: b.port, baud: Number(b.baud ?? 115200), mirrorPort, paceMs, ubootPrompt: b.prompt, power, openBaud });
   }
   if (!boards.length) fail("no boards configured");
 

@@ -15,7 +15,8 @@ export interface PortLike {
   removeAllListeners(): this;
 }
 
-export type PortFactory = (path: string, baud: number) => PortLike;
+export type PortOpts = { openBaud?: number; log?: (msg: string) => void };
+export type PortFactory = (path: string, baud: number, opts?: PortOpts) => PortLike;
 
 const HUMAN_IDLE_MS = 1500;
 const HUMAN_WAIT_MAX_MS = 20_000;
@@ -39,13 +40,16 @@ export class SerialBridge implements BridgeLink {
   private readonly log: (msg: string) => void;
   private readonly retryMs: number;
 
-  constructor(board: Board, path: string, baud: number, factory: PortFactory, log: (msg: string) => void = () => {}, retryMs = 2000) {
+  private readonly openBaud: number | undefined;
+
+  constructor(board: Board, path: string, baud: number, factory: PortFactory, log: (msg: string) => void = () => {}, retryMs = 2000, openBaud?: number) {
     this.board = board;
     this.path = path;
     this.baud = baud;
     this.factory = factory;
     this.log = log;
     this.retryMs = retryMs;
+    this.openBaud = openBaud;
   }
 
   start(): void {
@@ -111,7 +115,7 @@ export class SerialBridge implements BridgeLink {
     if (this.stopped) return;
     let port: PortLike;
     try {
-      port = this.factory(this.path, this.baud);
+      port = this.openBaud === undefined ? this.factory(this.path, this.baud) : this.factory(this.path, this.baud, { openBaud: this.openBaud, log: this.log });
     } catch (e) {
       return this.scheduleRetry((e as Error).message);
     }
