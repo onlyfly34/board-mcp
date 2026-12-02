@@ -9,6 +9,9 @@ export function startMirror(bridge: SerialBridge, port: number, log: (m: string)
   const clients = new Set<net.Socket>();
   bridge.onRx((d) => { for (const c of clients) c.write(d); });
   const srv = net.createServer((sock) => {
+    // Console echo is one or a few bytes per write. Without this, Nagle holds
+    // each echo until the client ACKs the previous one, and typing lags.
+    sock.setNoDelay(true);
     clients.add(sock);
     log(`mirror :${port} client connected`);
     // TeraTerm's Telnet service negotiates options and may send Ctrl+C as
