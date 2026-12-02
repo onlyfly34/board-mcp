@@ -1,10 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Pe4102, pe4102Power, localIpHost, type HttpRequest } from "../src/index.ts";
+import { AtenPdu, Pe4102, atenPower, pe4102Power, localIpHost, type HttpRequest } from "../src/index.ts";
 
-// A PE4102 in memory: token login, outlet list, PATCH with a Pending phase.
-export function fakePdu() {
-  const outlets = [{ id: "outlet1", name: "", status: 1 as 0 | 1 | 2 | 3 }, { id: "outlet2", name: "", status: 0 as 0 | 1 | 2 | 3 }];
+// An ATEN PDU in memory: token login, outlet list, PATCH with a Pending phase.
+// n outlets: outlet1 starts on, the rest off (2 = PE4102, 8 = PE8108).
+export function fakePdu(n = 2) {
+  const outlets = Array.from({ length: n }, (_, i) => ({ id: `outlet${i + 1}`, name: "", status: (i === 0 ? 1 : 0) as 0 | 1 | 2 | 3 }));
   const log: string[] = [];
   let pendingTo: { o: (typeof outlets)[0]; v: 0 | 1; polls: number } | null = null;
   let tokens = 0;
@@ -66,6 +67,21 @@ test("PowerLink cycle ends on, status, unknown outlet", async () => {
   // onPowerOn fires once, just before the second PATCH (the "on").
   assert.equal(f.log.slice(onAt).filter((l) => l === "PATCH /energy/outlets").length, 1);
   await assert.rejects(pe4102Power(pdu, "outlet9", nosleep).status(), (e: { code: string }) => e.code === "no_outlet");
+});
+
+test("8-outlet PDU (PE8108): list all, switch outlet8, unknown outlet9", async () => {
+  const f = fakePdu(8);
+  const pdu = new AtenPdu({ host: "pdu", user: "administrator", password: "secret", request: f.request });
+  assert.equal((await pdu.outlets()).length, 8);
+  const p = atenPower(pdu, "outlet8", nosleep);
+  assert.deepEqual(await p.status(), { outlet: "outlet8", state: "off" });
+  assert.deepEqual(await p.set("on"), { outlet: "outlet8", state: "on" });
+  await assert.rejects(atenPower(pdu, "outlet9", nosleep).status(), (e: { code: string }) => e.code === "no_outlet");
+});
+
+test("old names still work", () => {
+  assert.equal(Pe4102, AtenPdu);
+  assert.equal(pe4102Power, atenPower);
 });
 
 test("localIpHost maps dotted IPs only", () => {

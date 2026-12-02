@@ -64,6 +64,12 @@ test("config: validation messages", () => {
   assert.equal(c.boards[0].baud, 115200);
   assert.equal(c.pdus.p.password, "x");
   assert.equal(c.pdus.p.prefix, "/cors-api");
+  assert.equal(c.pdus.p.driver, "aten");
+  writeFileSync(join(dir, "ok2.yaml"), "pdus:\n  p: { driver: aten, host: 1.2.3.4, password_env: PW, prefix: /api }\nboards:\n  b1: { port: COM4, power: { pdu: p, outlet: outlet8 } }\n");
+  const c2 = loadConfig(join(dir, "ok2.yaml"), { PW: "x" });
+  assert.equal(c2.pdus.p.prefix, "/api");
+  assert.equal(c2.boards[0].power?.outlet, "outlet8");
+  bad("pdus:\n  p: { driver: apc, host: x, password_env: PW }\nboards:\n  b1: { port: COM4 }", /driver must be aten/);
 });
 
 // ---- daemon end to end: mock serial board, real HTTPS PDU, MCP over HTTP ----

@@ -2,7 +2,7 @@
   "name": "@board-mcp/drivers",
   "version": "0.6.0",
   "type": "module",
-  "description": "Power switch drivers for board-mcp (ATEN PE4102 REST API)",
+  "description": "Power switch drivers for board-mcp (ATEN PDU REST API v4.0: PE4102, PE8108, ...)",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

@@ -6,7 +6,7 @@ import { parse } from "yaml";
 import { BOARD_ID_RE } from "@board-mcp/core";
 
 export type PduConfig = {
-  driver: "aten-pe4102";
+  driver: "aten";
   host: string;
   user: string;
   password: string;
@@ -63,10 +63,11 @@ export function loadConfig(path: string, env: NodeJS.ProcessEnv = process.env): 
 
   const pdus: Record<string, PduConfig> = {};
   for (const [name, p] of Object.entries<any>(raw.pdus ?? {})) {
-    if (p?.driver !== "aten-pe4102") fail(`pdus.${name}.driver must be aten-pe4102`);
+    // "aten" covers every ATEN PDU on REST v4.0 (PE4102, PE8108, ...); "aten-pe4102" is the old name.
+    if (p?.driver !== "aten" && p?.driver !== "aten-pe4102") fail(`pdus.${name}.driver must be aten (or the old name aten-pe4102)`);
     if (typeof p.host !== "string" || !p.host) fail(`pdus.${name}.host is required`);
     pdus[name] = {
-      driver: "aten-pe4102",
+      driver: "aten",
       host: p.host,
       user: typeof p.user === "string" ? p.user : "administrator",
       password: secret(base, p, `pdus.${name}`, env),

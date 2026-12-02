@@ -10,14 +10,14 @@ http:
 
 pdus:
   bench:
-    driver: aten-pe4102
+    driver: aten            # any ATEN PDU on REST v4.0: PE4102 (2 outlets), PE8108 (8), ...
     host: 192.168.137.100   # the PDU on this PC's LAN
     user: administrator
     password_env: PDU_PASSWORD   # or password_file: pdu-password.txt
     tls:
       insecure: true        # the PDU ships a self-signed certificate
       # ca_file: pdu-ca.pem # or trust a specific certificate instead
-    # prefix: /api          # default /cors-api; both reach the same API
+    # prefix: /api          # default /cors-api (our CORS firmware); stock vendor firmware needs /api
 
 boards:
   mt7987:

@@ -377,8 +377,9 @@ A Hub provides:
 
 ## 7. `@board-mcp/drivers`
 
-- `Pe4102({host, user, password, request?, prefix = "/cors-api", timeoutMs = 8000})`
-  talks to `https://<host><prefix>/v4.0`.
+- `AtenPdu({host, user, password, request?, prefix = "/cors-api", timeoutMs = 8000})`
+  (old name `Pe4102`) drives any ATEN PDU on REST v4.0 (PE4102 with 2
+  outlets, PE8108 with 8, ...); the outlet list comes from the PDU. It talks to `https://<host><prefix>/v4.0`.
   - `info()`, `outlets()`, `setOutlet(id, on)` (control value 2 / 1),
     `waitSteady(id)` (polls every second until the outlet leaves Pending,
     20 s max).
@@ -388,7 +389,7 @@ A Hub provides:
   - `PATCH` returning 500 means the outlet is still switching.
 - `request` is the injected HTTP transport. `fetchRequest` is the browser
   default; board-mcpd passes `node:https` with per-PDU TLS options.
-- `pe4102Power(pdu, outlet)` is a `PowerLink`.
+- `atenPower(pdu, outlet)` (old name `pe4102Power`) is a `PowerLink`.
   - States map 0/1/2/3 to `off`/`on`/`switching`/`tripped`.
   - `cycle` = off, wait (1–30 s), on; each switch waits for a steady state.
   - A second request while switching gives `busy`.
@@ -404,10 +405,10 @@ A Hub provides:
     serves HTTP when the config has `http:`, else stdio.
   - Logs go to stderr; in stdio mode stdout is the MCP channel.
 - **Config (`boards.yaml`):**
-  - `pdus.<name>`: `driver: aten-pe4102`, `host`, `user` (default
+  - `pdus.<name>`: `driver: aten` (old name `aten-pe4102` still accepted), `host`, `user` (default
     `administrator`); a password from `password_env`, `password_file`
     (relative to the config) or `password`; `prefix` (`/cors-api` or
-    `/api`); `tls.insecure` or `tls.ca_file`.
+    `/api`; stock vendor firmware has only `/api`); `tls.insecure` or `tls.ca_file`.
   - `boards.<name>` (`BOARD_ID_RE`): `port`, `baud` (115200),
     `mirror_port` (1024–65535, unique), `tx_char_delay_ms` (0–100; unset =
     whole writes), `prompt` (an extra literal U-Boot prompt such as

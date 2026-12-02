@@ -1,11 +1,11 @@
-// A board-mcp PowerLink over one outlet of a PE4102.
+// A board-mcp PowerLink over one outlet of an ATEN PDU (any outlet count).
 
 import { BridgeError, type PowerLink, type PowerState } from "@board-mcp/core";
-import { Pe4102, PduAuthError, PduUnreachable } from "./pe4102.ts";
+import { AtenPdu, PduAuthError, PduUnreachable } from "./aten.ts";
 
 const STATES: PowerState[] = ["off", "on", "switching", "tripped"];
 
-export function pe4102Power(pdu: Pe4102, outlet: string, sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))): PowerLink {
+export function atenPower(pdu: AtenPdu, outlet: string, sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))): PowerLink {
   let busy = false;
   const wrap = async <T>(f: () => Promise<T>): Promise<T> => {
     try { return await f(); } catch (e) {
@@ -43,3 +43,6 @@ export function pe4102Power(pdu: Pe4102, outlet: string, sleep = (ms: number) =>
     }),
   };
 }
+
+/// Old name, kept for existing callers.
+export const pe4102Power = atenPower;

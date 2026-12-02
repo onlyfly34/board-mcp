@@ -5,7 +5,7 @@ import http from "node:http";
 import { timingSafeEqual } from "node:crypto";
 import { Board } from "@board-mcp/core";
 import { createMcpServer, handleMcpRequest, HeadlessScreen, type BoardEntry, type ServerOptions } from "@board-mcp/server";
-import { Pe4102, pe4102Power } from "@board-mcp/drivers";
+import { AtenPdu, atenPower } from "@board-mcp/drivers";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import type { Config } from "./config.ts";
 import { SerialBridge, type PortFactory } from "./bridge.ts";
@@ -26,16 +26,16 @@ export function startDaemon(cfg: Config, factory: PortFactory, log: (m: string) 
   const entries: BoardEntry[] = [];
   const bridges: SerialBridge[] = [];
   const mirrors: { close(): void }[] = [];
-  const pdus = new Map<string, Pe4102>();
+  const pdus = new Map<string, AtenPdu>();
   for (const [name, p] of Object.entries(cfg.pdus)) {
-    pdus.set(name, new Pe4102({ host: p.host, user: p.user, password: p.password, prefix: p.prefix, request: nodeHttps({ insecure: p.insecure, ca: p.ca }) }));
+    pdus.set(name, new AtenPdu({ host: p.host, user: p.user, password: p.password, prefix: p.prefix, request: nodeHttps({ insecure: p.insecure, ca: p.ca }) }));
   }
   for (const b of cfg.boards) {
     const board = new Board(b.name, { ubootPrompt: b.ubootPrompt, paceMs: b.paceMs });
     const bridge = new SerialBridge(board, b.port, b.baud, factory, (m) => log(`[${b.name}] ${m}`), 2000, b.openBaud);
     board.bridge = bridge;
     board.screen = new HeadlessScreen(board, { cols: 120, rows: 40, convertEol: false });
-    if (b.power) board.power = pe4102Power(pdus.get(b.power.pdu)!, b.power.outlet);
+    if (b.power) board.power = atenPower(pdus.get(b.power.pdu)!, b.power.outlet);
     bridge.start();
     if (b.mirrorPort && opts.mirrors !== false) mirrors.push(startMirror(bridge, b.mirrorPort, (m) => log(`[${b.name}] ${m}`)));
     entries.push({ id: `${OWNER}/${b.name}`, owner: OWNER, name: b.name, label: b.port, board });

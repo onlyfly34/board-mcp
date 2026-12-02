@@ -1,8 +1,11 @@
-// ATEN PE4102G / PE4102AJ eco PDU, REST API v4.0.
+// ATEN eco PDUs, REST API v4.0: PE4102G / PE4102AJ (2 outlets), PE8108 / PE8208
+// and the other PE5/6/8 models (8 outlets). The outlet list (count and ids) comes
+// from the PDU itself, so any outlet count works.
 //
-// Two URL prefixes reach the same engine: /api (vendor) and /cors-api (the
-// firmware's CORS proxy, needed by browsers). Outside a browser either works;
-// /cors-api is the default so one config works from a browser and from board-mcpd.
+// Two URL prefixes reach the same engine: /api (vendor) and /cors-api (the CORS
+// proxy our modified firmware adds, needed by browsers). Outside a browser either
+// works; /cors-api is the default so one config works from a browser and from
+// board-mcpd. A PDU on stock vendor firmware only has /api.
 //
 // Transport is injected: a browser passes fetch, Node passes one that can
 // trust the PDU's self-signed certificate.
@@ -21,6 +24,7 @@ export type Outlet = { id: string; name: string; status: OutletStatus; turnONDel
 export type PduInfo = { modelName: string; deviceName: string; status: string };
 
 export const PE4102_DEVICE_NAMES = ["PE4102AJ", "PE4102G"];
+export const PE8108_DEVICE_NAMES = ["PE8108A", "PE8108B", "PE8108G"];
 
 export class PduUnreachable extends Error {
   readonly host: string;
@@ -45,7 +49,7 @@ export function localIpHost(ip: string): string {
   return /^\d{1,3}(?:\.\d{1,3}){3}$/.test(t) ? `${t.replace(/\./g, "-")}.my.local-ip.co` : t;
 }
 
-export type Pe4102Options = {
+export type AtenPduOptions = {
   host: string;
   user: string;
   password: string;
@@ -54,7 +58,7 @@ export type Pe4102Options = {
   timeoutMs?: number;
 };
 
-export class Pe4102 {
+export class AtenPdu {
   private token = "";
   readonly host: string;
   readonly base: string;
@@ -63,7 +67,7 @@ export class Pe4102 {
   private readonly request: HttpRequest;
   private readonly timeoutMs: number;
 
-  constructor(o: Pe4102Options) {
+  constructor(o: AtenPduOptions) {
     this.host = o.host;
     this.user = o.user;
     this.password = o.password;
@@ -132,3 +136,7 @@ export class Pe4102 {
     }
   }
 }
+
+/// Old names, kept so existing code and configs keep working.
+export { AtenPdu as Pe4102 };
+export type Pe4102Options = AtenPduOptions;

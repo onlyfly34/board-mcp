@@ -21,8 +21,8 @@ Layers:
   - buttons (`ButtonLink`: press / hold / release, e.g. a relay on a boot-strap GPIO; planned)
   - lease and jobs
   - the generic tools
-- **Drivers:** vendor code behind `PowerLink` / `ButtonLink` (ATEN PE4102
-  first) in `@board-mcp/drivers`.
+- **Drivers:** vendor code behind `PowerLink` / `ButtonLink` (ATEN PDUs:
+  PE4102, PE8108, any outlet count) in `@board-mcp/drivers`.
 - **Hub extensions:** a Hub can register platform-specific tools on top
   (flashing, rescue) with the same lease and error rules.
 
@@ -34,7 +34,7 @@ The full implemented behaviour is in [spec.md](spec.md).
 |---|---|---|
 | `packages/core` (`@board-mcp/core`) | done | Deployment-independent logic. No I/O, runs in Node and the browser. |
 | `packages/server` (`@board-mcp/server`) | done | MCP tools over a `BoardDirectory` (read, write, power), output caps, error codes, stateless Streamable HTTP (`handleMcpRequest`) |
-| `packages/drivers` (`@board-mcp/drivers`) | PE4102 done | power switch drivers: ATEN PE4102 REST client with an injectable HTTP transport, and a `PowerLink` over one outlet |
+| `packages/drivers` (`@board-mcp/drivers`) | ATEN done | power switch drivers: ATEN PDU REST v4.0 client (PE4102, PE8108, any outlet count) with an injectable HTTP transport, and a `PowerLink` over one outlet |
 | `packages/mcpd` (`@board-mcp/mcpd`) | done | `board-mcpd`: the local daemon for Windows and Linux (serial ports, power switches, TeraTerm mirror port, MCP over stdio or HTTP) |
 
 ### `@board-mcp/core`
@@ -149,7 +149,7 @@ Copy `boards.example.yaml` to `boards.yaml` and edit it:
 http: { host: 127.0.0.1, port: 8765 }    # optional, for several agents
 pdus:
   bench:
-    driver: aten-pe4102
+    driver: aten                         # any ATEN PDU on REST v4.0 (PE4102, PE8108, ...)
     host: 192.168.137.100
     user: administrator
     password_env: PDU_PASSWORD           # or password_file
