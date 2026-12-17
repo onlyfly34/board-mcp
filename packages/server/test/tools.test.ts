@@ -422,3 +422,42 @@ test("uboot: ubi info's 'bad PEBs: 0' is not an error, 'Bad Magic Number' is", a
     assert.match(await call("bootm"), /error true/);
   } finally { await client.close(); }
 });
+
+test("sysrq sends break then the key; send_key break; no_break without a link that can", async () => {
+  const sb2 = new Board("sq", { partialIdleMs: 20 });
+  const seen: string[] = [];
+  sb2.bridge = {
+    status: () => "online",
+    write: async (bytes) => {
+      const s = new TextDecoder().decode(bytes);
+      seen.push(s);
+      if (s === "w") setTimeout(() => sb2.rx(enc("[  99.1] sysrq: Show Blocked State\r\n[  99.2] task:procd state:D\r\n")), 5);
+    },
+    sendBreak: async () => { seen.push("<break>"); },
+  };
+  const nob = new Board("nob", { partialIdleMs: 20 });
+  nob.bridge = { status: () => "online", write: async () => {} };
+  entries.push({ id: "alice/sq", owner: "alice", name: "sq", board: sb2 }, { id: "alice/nob", owner: "alice", name: "nob", board: nob });
+  const l1 = sb2.lease.acquire("alice", 60);
+  const l2 = nob.lease.acquire("alice", 60);
+  assert.ok("token" in l1 && "token" in l2);
+  const client = new Client({ name: "w", version: "0" });
+  await client.connect(new StreamableHTTPClientTransport(new URL(base + "/mcp"), { requestInit: { headers: { "x-scopes": "read,write" } } }));
+  const call = async (name: string, args: Record<string, unknown>) => {
+    const r = await client.callTool({ name, arguments: args });
+    return { error: !!r.isError, text: (r.content as { text: string }[])[0].text };
+  };
+  try {
+    const r = await call("sysrq", { board_id: "sq", token: l1.token, key: "w", timeout_s: 2 });
+    assert.equal(r.error, false);
+    assert.match(r.text, /sysrq w · kernel answered/);
+    assert.match(r.text, /task:procd state:D/);
+    assert.deepEqual(seen, ["<break>", "w"]);
+    await call("send_key", { board_id: "sq", token: l1.token, key: "break" });
+    assert.deepEqual(seen.slice(-1), ["<break>"]);
+    assert.equal((await call("sysrq", { board_id: "sq", token: l1.token, key: "W" })).error, true, "only a-z / 0-9");
+    const nb = await call("sysrq", { board_id: "nob", token: l2.token, key: "h" });
+    assert.equal(nb.error, true);
+    assert.match(nb.text, /no_break/);
+  } finally { await client.close(); }
+});

@@ -13,7 +13,9 @@ import { MockBinding } from "@serialport/binding-mock";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { loadConfig, ConfigError, startDaemon, serveHttp, type PortLike, type Daemon } from "../src/index.ts";
-import { TelnetFilter } from "../src/telnet.ts";
+import { TelnetFilter, BREAK } from "../src/telnet.ts";
+import { SerialBridge } from "../src/bridge.ts";
+import { Board } from "@board-mcp/core";
 
 const dir = mkdtempSync(join(tmpdir(), "mcpd-"));
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -220,4 +222,42 @@ test("telnet filter: decided at connect; raw stays byte-exact, telnet Ctrl+C (IA
   const odd = new TelnetFilter();
   assert.deepEqual([...odd.push(Buffer.from([0xff, 0xf4]))], [0xff, 0xf4]);
   assert.equal(odd.telnet, false);
+});
+
+test("telnet filter: IAC BRK becomes a break between the bytes around it; raw keeps 0xff 0xf3", () => {
+  const t = new TelnetFilter();
+  t.push(Buffer.from([0xff, 0xfb, 0x18]));
+  const parts = t.pushParts(Buffer.from([0x61, 0xff, 0xf3, 0x77, 0xff, 0xf3]));
+  assert.deepEqual(parts.map((p) => (p === BREAK ? "BRK" : p.toString())), ["a", "BRK", "w", "BRK"]);
+  assert.deepEqual([...t.push(Buffer.from([0x62, 0xff, 0xf3, 0x63]))], [0x62, 0x63], "push drops breaks");
+  const raw = new TelnetFilter();
+  assert.deepEqual(raw.pushParts(Buffer.from([0x61, 0xff, 0xf3])).map((p) => (p === BREAK ? "BRK" : [...p])), [[0x61, 0xff, 0xf3]]);
+});
+
+test("serial bridge: sendBreak sets and clears brk in order with writes; a port without set gives no_break", async () => {
+  const ev: string[] = [];
+  const fake = (withSet: boolean) => {
+    const p: any = {
+      isOpen: false,
+      open(cb: (e: Error | null) => void) { p.isOpen = true; cb(null); },
+      write(d: Buffer, cb: (e?: Error | null) => void) { ev.push(`w:${d.toString()}`); cb(null); return true; },
+      drain(cb: (e: Error | null) => void) { cb(null); },
+      close(cb?: (e: Error | null) => void) { p.isOpen = false; cb?.(null); },
+      on() { return p; },
+      removeAllListeners() { return p; },
+    };
+    if (withSet) p.set = (o: { brk?: boolean }, cb: (e: Error | null) => void) => { ev.push(`brk:${o.brk}`); cb(null); };
+    return p as PortLike;
+  };
+  const b = new SerialBridge(new Board("x"), "COMX", 115200, () => fake(true));
+  b.start();
+  await Promise.all([b.write(Buffer.from("a")), b.sendBreak(20), b.write(Buffer.from("w"))]);
+  assert.deepEqual(ev, ["w:a", "brk:true", "brk:false", "w:w"]);
+  await b.stop();
+  const n = new SerialBridge(new Board("y"), "COMY", 115200, () => fake(false));
+  n.start();
+  await assert.rejects(n.sendBreak(), (e: any) => e.code === "no_break");
+  await n.stop();
+  const closed = new SerialBridge(new Board("z"), "COMZ", 115200, () => fake(true));
+  await assert.rejects(closed.sendBreak(), (e: any) => e.code === "board_port_closed");
 });

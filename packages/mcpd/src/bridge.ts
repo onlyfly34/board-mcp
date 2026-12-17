@@ -9,6 +9,8 @@ export interface PortLike {
   open(cb: (err: Error | null) => void): void;
   write(data: Buffer, cb: (err: Error | null | undefined) => void): boolean;
   drain(cb: (err: Error | null) => void): void;
+  /// Line signals; brk holds TX in the break condition (serialport's port.set).
+  set?(opts: { brk?: boolean }, cb: (err: Error | null) => void): void;
   close(cb?: (err: Error | null) => void): void;
   on(event: "data", fn: (d: Buffer) => void): this;
   on(event: "close" | "error", fn: (e?: Error) => void): this;
@@ -19,6 +21,7 @@ export type PortOpts = { openBaud?: number; log?: (msg: string) => void };
 export type PortFactory = (path: string, baud: number, opts?: PortOpts) => PortLike;
 
 const HUMAN_IDLE_MS = 1500;
+const BREAK_MS_DEFAULT = 250;
 const HUMAN_WAIT_MAX_MS = 20_000;
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -81,6 +84,36 @@ export class SerialBridge implements BridgeLink {
     this.lastHumanKey = Date.now();
     this.humanMidLine = !/[\r\n]$/.test(data.toString("latin1"));
     await this.raw(data);
+  }
+
+  /// A person sent break (telnet IAC BRK on the mirror port). Not queued
+  /// behind agent writes, like other human input.
+  async humanBreak(ms?: number): Promise<void> {
+    if (!this.open || !this.port) return;
+    this.lastHumanKey = Date.now();
+    await this.brk(ms);
+  }
+
+  /// Serial break, queued after earlier agent writes. Linux reads break then
+  /// a key within 5 s as a magic SysRq.
+  sendBreak(ms?: number): Promise<void> {
+    const run = async () => {
+      if (!this.open || !this.port) throw new BridgeError("board_port_closed", `${this.path} is not open${this.lastError ? ` (${this.lastError})` : ""}`);
+      await this.brk(ms);
+    };
+    const p = this.queue.then(run, run);
+    this.queue = p.catch(() => {});
+    return p;
+  }
+
+  private async brk(ms = BREAK_MS_DEFAULT): Promise<void> {
+    const port = this.port!;
+    if (!port.set) throw new BridgeError("no_break", `${this.path}: this port cannot send break`);
+    const set = (brk: boolean) => new Promise<void>((resolve, reject) =>
+      port.set!({ brk }, (err) => (err ? reject(new BridgeError("write_failed", `break: ${err.message}`)) : resolve())));
+    await set(true);
+    try { await sleep(Math.max(10, Math.min(ms, 2000))); }
+    finally { await set(false); }
   }
 
   write(bytes: Uint8Array, opts: { paceMs?: number } = {}): Promise<void> {

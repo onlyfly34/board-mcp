@@ -82,13 +82,15 @@ The full implemented behaviour is in [spec.md](spec.md).
 - **Lease tools** `acquire_console` / `release_console` are registered when
   the caller's scopes include `write` or `power`.
 - **Write tools** are registered only when the caller's scopes include
-  `write`: `send`, `send_key`, `uboot`, `run`, `catch_uboot`, `reboot`
-  (soft).
+  `write`: `send`, `send_key`, `sysrq`, `uboot`, `run`, `catch_uboot`,
+  `reboot` (soft).
   - Every write needs the board's lease. The holder is
     `<principal> (<agent name>)`, derived by the Hub, never self-reported.
   - Writes go through `BridgeLink.write`, which may refuse with a
     `BridgeError` code (e.g. the port is closed or busy).
   - `send`: line ending `cr` (default), `lf`, `crlf` or `none`.
+  - `send_key` `break` sends a serial break; `sysrq` sends break + a key
+    (magic SysRq), e.g. `w` to list blocked tasks on a hung kernel.
   - `uboot`: waits for the prompt and flags error words.
   - `run`: wraps the command with a unique exit-code marker and drops the
     echoed line.
@@ -207,7 +209,9 @@ port input wins) and the error codes are described in [spec.md](spec.md).
 
 New connection → TCP/IP, host `127.0.0.1`, the board's `mirror_port`,
 service *Other* (raw). *Telnet* also works: the daemon drops the option
-negotiation and turns a telnet interrupt (IAC IP) into Ctrl-C.
+negotiation and turns a telnet interrupt (IAC IP) into Ctrl-C, and a
+telnet break (IAC BRK, TeraTerm Alt+B) into a serial break, so Alt+B then
+a key is a magic SysRq. A raw connection cannot send break.
 
 If keys such as Ctrl-C only reach the board after Enter, TeraTerm is in
 line mode: a raw TCP connection with local echo on sends a line at a time.
