@@ -11,6 +11,8 @@ export interface PortLike {
   drain(cb: (err: Error | null) => void): void;
   /// Line signals; brk holds TX in the break condition (serialport's port.set).
   set?(opts: { brk?: boolean }, cb: (err: Error | null) => void): void;
+  /// Change the baud rate of the open port (serialport's port.update).
+  update?(opts: { baudRate: number }, cb: (err: Error | null) => void): void;
   close(cb?: (err: Error | null) => void): void;
   on(event: "data", fn: (d: Buffer) => void): this;
   on(event: "close" | "error", fn: (e?: Error) => void): this;
@@ -22,6 +24,10 @@ export type PortFactory = (path: string, baud: number, opts?: PortOpts) => PortL
 
 const HUMAN_IDLE_MS = 1500;
 const BREAK_MS_DEFAULT = 250;
+/// Simulated break: one NUL at this rate holds the line low for 9 bit times
+/// (30 ms), far longer than a character at any console baud rate.
+const SIM_BREAK_BAUD = 300;
+const SIM_BREAK_MS = Math.ceil((11 * 1000) / SIM_BREAK_BAUD) + 20;
 const HUMAN_WAIT_MAX_MS = 20_000;
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -45,7 +51,10 @@ export class SerialBridge implements BridgeLink {
 
   private readonly openBaud: number | undefined;
 
-  constructor(board: Board, path: string, baud: number, factory: PortFactory, log: (msg: string) => void = () => {}, retryMs = 2000, openBaud?: number) {
+  private readonly breakMode: "native" | "simulate";
+
+  constructor(board: Board, path: string, baud: number, factory: PortFactory, log: (msg: string) => void = () => {}, retryMs = 2000, openBaud?: number, breakMode: "native" | "simulate" = "native") {
+    this.breakMode = breakMode;
     this.board = board;
     this.path = path;
     this.baud = baud;
@@ -108,12 +117,33 @@ export class SerialBridge implements BridgeLink {
 
   private async brk(ms = BREAK_MS_DEFAULT): Promise<void> {
     const port = this.port!;
+    if (this.breakMode === "simulate") return this.simulateBreak(port);
     if (!port.set) throw new BridgeError("no_break", `${this.path}: this port cannot send break`);
     const set = (brk: boolean) => new Promise<void>((resolve, reject) =>
       port.set!({ brk }, (err) => (err ? reject(new BridgeError("write_failed", `break: ${err.message}`)) : resolve())));
     await set(true);
     try { await sleep(Math.max(10, Math.min(ms, 2000))); }
     finally { await set(false); }
+  }
+
+  /// For adapters whose break control is accepted but does nothing (a subset
+  /// of CH340s; Linux's ch341 driver simulates break the same way): lower the
+  /// baud rate, send a NUL, restore the rate. The length is fixed, and board
+  /// output during it is received as garbage.
+  private async simulateBreak(port: PortLike): Promise<void> {
+    if (!port.update) throw new BridgeError("no_break", `${this.path}: this port cannot change its baud rate`);
+    const update = (baudRate: number) => new Promise<Error | null>((r) => port.update!({ baudRate }, (e) => r(e)));
+    const down = await update(SIM_BREAK_BAUD);
+    if (down) throw new BridgeError("write_failed", `break: switching to ${SIM_BREAK_BAUD} baud: ${down.message}`);
+    try {
+      await this.raw(Buffer.from([0]));
+      await sleep(SIM_BREAK_MS);
+    } finally {
+      // Some drivers report an error for a rate they did apply (see
+      // open_baud), so a failed restore gets one more try and is logged.
+      const up = (await update(this.baud)) && (await update(this.baud));
+      if (up) this.log(`break: restoring ${this.baud} baud reported "${up.message}" (continuing)`);
+    }
   }
 
   write(bytes: Uint8Array, opts: { paceMs?: number } = {}): Promise<void> {
