@@ -251,7 +251,7 @@ export function registerWriteTools(server: McpServer, ctx: WriteContext): void {
   });
 
   server.registerTool("sysrq", {
-    description: "Magic SysRq on a Linux serial console: a serial break, then the key. Common keys: h help, w blocked (D state) tasks, t all tasks, l backtrace of all CPUs, m memory, 0-9 console loglevel, s sync, b reboot at once, c crash. Works even when the shell or init hangs, if the kernel has CONFIG_MAGIC_SYSRQ_SERIAL and kernel.sysrq allows the key. Returns the console output that followed; a low console loglevel hides it (it is still in dmesg; key 7 raises the loglevel).",
+    description: "Magic SysRq on a Linux serial console: a serial break, then the key. Common keys: h help, w blocked (D state) tasks, t all tasks, l backtrace of all CPUs, m memory, 0-9 console loglevel, s sync, b reboot at once, c crash. Works even when the shell or init hangs, if the kernel has CONFIG_MAGIC_SYSRQ_SERIAL and kernel.sysrq allows the key. Returns the console output that followed; some kernels print it only to dmesg.",
     inputSchema: {
       ...boardIdArg, ...tokenArg,
       key: z.string().regex(SYSRQ_KEY).describe("one SysRq key: a-z or 0-9"),
@@ -268,7 +268,7 @@ export function registerWriteTools(server: McpServer, ctx: WriteContext): void {
       await settle(e.board, 800, (timeout_s ?? 10) * 1000);
       const out = since(e.board, start);
       const handled = out.some((l) => /sysrq: /i.test(l.text));
-      const verdict = handled ? "kernel answered" : "no \"sysrq:\" line on the console (the kernel may still have run it with a console loglevel that hides the output: check dmesg, or send key 7 first; otherwise the key is disabled, the kernel has no serial SysRq, the adapter sent no break, or this is not Linux)";
+      const verdict = handled ? "kernel answered" : "no \"sysrq:\" line on the console (the kernel may still have run it without printing to the console: check dmesg; otherwise the key is disabled, the kernel has no serial SysRq, the adapter sent no break, or this is not Linux)";
       return { content: [{ type: "text", text: `board ${e.id} · sysrq ${key} · ${verdict} · lines from ${start}\n${renderLines(out).text}` }] };
     } catch (err) { return ctx.fail(err); }
   });
