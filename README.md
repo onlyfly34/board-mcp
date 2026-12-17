@@ -170,12 +170,18 @@ boards:
   rfb:
     port: COM14
     open_baud: 9600                      # driver quirk, see below
+    break: simulate                      # adapter cannot send break, see below
 ```
 
 - `open_baud`: open the port at this rate, then switch to `baud`, and only log
   a driver error on the switch. Some clone CH340s on the WCH Windows driver fail
   SET_BAUD_RATE for 115200 and up (error 31) although the rate is applied;
   serialport would otherwise refuse to open the port.
+- `break: simulate`: for adapters that accept a break request but do not
+  send one (some CH340s: `sysrq` gets no answer and the board's `brk:` count
+  in `/proc/tty/driver/serial` stays put). The daemon then drops to 300 baud,
+  sends a NUL and restores `baud`, as Linux's ch341 driver does for such
+  chips. Board output during those ~60 ms is lost. Default `native`.
 
 - The PDU must be on the same LAN as this PC.
 - Outside a browser no CORS allow-list is needed.

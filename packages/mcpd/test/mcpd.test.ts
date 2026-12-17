@@ -261,3 +261,31 @@ test("serial bridge: sendBreak sets and clears brk in order with writes; a port 
   const closed = new SerialBridge(new Board("z"), "COMZ", 115200, () => fake(true));
   await assert.rejects(closed.sendBreak(), (e: any) => e.code === "board_port_closed");
 });
+
+test("serial bridge: break: simulate drops the baud rate, sends a NUL and restores; config validates it", async () => {
+  const ev: string[] = [];
+  let failUp = 1;
+  const p: any = {
+    isOpen: false,
+    open(cb: (e: Error | null) => void) { p.isOpen = true; cb(null); },
+    write(d: Buffer, cb: (e?: Error | null) => void) { ev.push(`w:${[...d]}`); cb(null); return true; },
+    drain(cb: (e: Error | null) => void) { cb(null); },
+    close(cb?: (e: Error | null) => void) { p.isOpen = false; cb?.(null); },
+    on() { return p; },
+    removeAllListeners() { return p; },
+    set(_o: unknown, cb: (e: Error | null) => void) { ev.push("set"); cb(null); },
+    // The first restore reports an error, like the CH340 driver quirk.
+    update(o: { baudRate: number }, cb: (e: Error | null) => void) { ev.push(`baud:${o.baudRate}`); cb(o.baudRate === 115200 && failUp-- > 0 ? new Error("err 31") : null); },
+  };
+  const b = new SerialBridge(new Board("s"), "COMS", 115200, () => p as PortLike, () => {}, 2000, undefined, "simulate");
+  b.start();
+  await Promise.all([b.sendBreak(), b.write(Buffer.from("w"))]);
+  assert.deepEqual(ev, ["baud:300", "w:0", "baud:115200", "baud:115200", "w:119"]);
+  await b.stop();
+  writeFileSync(join(dir, "brk.yaml"), "boards:\n  b1: { port: COM4 }\n  b2: { port: COM9, break: simulate }\n");
+  const c = loadConfig(join(dir, "brk.yaml"), {});
+  assert.equal(c.boards[0].breakMode, undefined);
+  assert.equal(c.boards[1].breakMode, "simulate");
+  writeFileSync(join(dir, "brk-bad.yaml"), "boards:\n  b1: { port: COM4, break: long }\n");
+  assert.throws(() => loadConfig(join(dir, "brk-bad.yaml"), {}), /break must be native or simulate/);
+});
