@@ -11,6 +11,10 @@ export type BridgeStatus = "online" | "port_closed" | "offline";
 export interface BridgeLink {
   status(): BridgeStatus;
   write(bytes: Uint8Array, opts?: { paceMs?: number; signal?: AbortSignal }): Promise<void>;
+  /// Hold the line in the break condition for ms (default 250), queued after
+  /// earlier writes. Optional: an owner that cannot signal break leaves it
+  /// out, and the break tools report no_break.
+  sendBreak?(ms?: number): Promise<void>;
 }
 
 export type PowerState = "on" | "off" | "switching" | "tripped" | "unknown";

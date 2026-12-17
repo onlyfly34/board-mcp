@@ -28,6 +28,10 @@ const KEYS: Record<string, string> = {
   "up": "\x1b[A", "down": "\x1b[B", "right": "\x1b[C", "left": "\x1b[D",
 };
 
+/// Magic SysRq keys the kernel knows (drivers/tty/sysrq.c): digits set the
+/// console loglevel, letters run a handler.
+const SYSRQ_KEY = /^[0-9a-z]$/;
+
 export function keyBytes(key: string): string {
   // A single character is sent as given ("A" stays upper case).
   if ([...key].length === 1) return key;
@@ -180,6 +184,17 @@ export function registerWriteTools(server: McpServer, ctx: WriteContext): void {
     }
   }
 
+  async function sendBreak(e: BoardEntry): Promise<void> {
+    const bridge = e.board.bridge!;
+    if (!bridge.sendBreak) throw new ToolError("no_break", "this board's console link cannot send break");
+    try {
+      await bridge.sendBreak();
+    } catch (err) {
+      if (err instanceof BridgeError) throw new ToolError(err.code, err.message);
+      throw err;
+    }
+  }
+
   const audit = (tool: string, e: BoardEntry, summary: string) => ctx.audit?.({ tool, board: e.id, summary });
 
   server.registerTool("send", {
@@ -211,7 +226,7 @@ export function registerWriteTools(server: McpServer, ctx: WriteContext): void {
   });
 
   server.registerTool("send_key", {
-    description: "Press a key: enter, esc, tab, backspace, space, up/down/left/right, ctrl-<letter>, or a single character. Returns the output that followed.",
+    description: "Press a key: enter, esc, tab, backspace, space, up/down/left/right, ctrl-<letter>, break (a serial break, not a byte), or a single character. Returns the output that followed.",
     inputSchema: {
       ...boardIdArg, ...tokenArg,
       key: z.string(),
@@ -221,15 +236,40 @@ export function registerWriteTools(server: McpServer, ctx: WriteContext): void {
   }, async ({ board_id, token, key, count, interval_ms }) => {
     try {
       const e = await writable(board_id, token);
-      const bytes = keyBytes(key);
+      const isBreak = key.toLowerCase() === "break";
+      const bytes = isBreak ? "" : keyBytes(key);
       const start = e.board.log.head;
       audit("send_key", e, `${key} x${count ?? 1}`);
       for (let i = 0; i < (count ?? 1); i++) {
         if (i) await sleep(interval_ms ?? 100);
-        await write(e, bytes);
+        if (isBreak) await sendBreak(e);
+        else await write(e, bytes);
       }
       await settle(e.board, 300, 5000);
       return { content: [{ type: "text", text: `board ${e.id} · lines from ${start}\n${renderLines(since(e.board, start)).text}` }] };
+    } catch (err) { return ctx.fail(err); }
+  });
+
+  server.registerTool("sysrq", {
+    description: "Magic SysRq on a Linux serial console: a serial break, then the key. Common keys: h help, w blocked (D state) tasks, t all tasks, l backtrace of all CPUs, m memory, 0-9 console loglevel, s sync, b reboot at once, c crash. Works even when the shell or init hangs, if the kernel has CONFIG_MAGIC_SYSRQ_SERIAL and kernel.sysrq allows the key. Returns the output that followed.",
+    inputSchema: {
+      ...boardIdArg, ...tokenArg,
+      key: z.string().regex(SYSRQ_KEY).describe("one SysRq key: a-z or 0-9"),
+      timeout_s: z.number().min(1).max(50).optional().describe("max wait for the output to go quiet, default 10"),
+    },
+  }, async ({ board_id, token, key, timeout_s }) => {
+    try {
+      const e = await writable(board_id, token);
+      const start = e.board.log.head;
+      audit("sysrq", e, key);
+      await sendBreak(e);
+      await write(e, key);
+      // Task dumps (t, w) can run for a while at 115200 baud.
+      await settle(e.board, 800, (timeout_s ?? 10) * 1000);
+      const out = since(e.board, start);
+      const handled = out.some((l) => /sysrq: /i.test(l.text));
+      const verdict = handled ? "kernel answered" : "no \"sysrq:\" line (key disabled, kernel without serial SysRq, or not in Linux)";
+      return { content: [{ type: "text", text: `board ${e.id} · sysrq ${key} · ${verdict} · lines from ${start}\n${renderLines(out).text}` }] };
     } catch (err) { return ctx.fail(err); }
   });
 
