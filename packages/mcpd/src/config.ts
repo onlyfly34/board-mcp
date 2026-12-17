@@ -28,6 +28,9 @@ export type BoardConfig = {
   /// Open the port at this baud, then switch to `baud`, tolerating a driver
   /// error on the switch (clone CH340s reject SET_BAUD_RATE >= 115200 but apply it).
   openBaud?: number;
+  /// How to send a serial break. "simulate": drop the baud rate and send a
+  /// NUL, for adapters whose break control does nothing (some CH340s).
+  breakMode?: "native" | "simulate";
 };
 
 export type Config = {
@@ -105,7 +108,8 @@ export function loadConfig(path: string, env: NodeJS.ProcessEnv = process.env): 
       openBaud = Number(b.open_baud);
       if (!Number.isInteger(openBaud) || openBaud < 300 || openBaud > 4_000_000) fail(`boards.${name}.open_baud must be a baud rate`);
     }
-    boards.push({ name, port: b.port, baud: Number(b.baud ?? 115200), mirrorPort, paceMs, ubootPrompt: b.prompt, power, openBaud });
+    if (b.break !== undefined && b.break !== "native" && b.break !== "simulate") fail(`boards.${name}.break must be native or simulate`);
+    boards.push({ name, port: b.port, baud: Number(b.baud ?? 115200), mirrorPort, paceMs, ubootPrompt: b.prompt, power, openBaud, breakMode: b.break });
   }
   if (!boards.length) fail("no boards configured");
 

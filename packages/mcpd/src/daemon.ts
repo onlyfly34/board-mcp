@@ -32,7 +32,7 @@ export function startDaemon(cfg: Config, factory: PortFactory, log: (m: string) 
   }
   for (const b of cfg.boards) {
     const board = new Board(b.name, { ubootPrompt: b.ubootPrompt, paceMs: b.paceMs });
-    const bridge = new SerialBridge(board, b.port, b.baud, factory, (m) => log(`[${b.name}] ${m}`), 2000, b.openBaud);
+    const bridge = new SerialBridge(board, b.port, b.baud, factory, (m) => log(`[${b.name}] ${m}`), 2000, b.openBaud, b.breakMode);
     board.bridge = bridge;
     board.screen = new HeadlessScreen(board, { cols: 120, rows: 40, convertEol: false });
     if (b.power) board.power = atenPower(pdus.get(b.power.pdu)!, b.power.outlet);
